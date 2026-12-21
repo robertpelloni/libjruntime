@@ -116,3 +116,8 @@
 - [x] `/api/status` `RuntimeHeaders` omitted real headers present in `libjruntime/`: `FileIO.h`, `GC.h`, `Runtime.h` (24 `.h` files on disk vs 21 listed). Fixed in `compiler-engine/dashboard.go` `handleStatus`; runtime response check still blocked (no server/shell).
 - [x] Core engine static scan: no `TODO|FIXME|XXX|HACK|unimplemented|panic("not implemented")` in `main.go`/`visitor.go`/`dashboard.go`/`errors.go`.
 - [x] Affordance static pass: no disabled controls; labels are action-led (`Transpile Code`, `Implementation (.cpp)`, `Header (.h)`); both panels carry explanatory tooltips; no jargon `Process`/`Submit` buttons found.
+
+## Findings — 2026-12-21 (/loop 29m, proposed Tier-3, file-only)
+- [ ] Proposed (unscheduled): dashboard responsive breakpoints for narrow viewports (no media queries found statically; dev-tool surface, not a defect).
+- [ ] Proposed (unscheduled): white-label/dynamic theme hooks for the dashboard (single fixed dark theme today; not VISION-required).
+- No new P0/P1/P2 defects this loop; runtime verification (build, tests, smoke, Edge crawl, Muse.ai sweep) still blocked.

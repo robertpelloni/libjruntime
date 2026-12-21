@@ -106,3 +106,13 @@
 - Route manifest (static, from `compiler-engine/dashboard.go` + `ARCHITECTURE.md`): `GET /` (dashboard SPA), `POST /api/transpile` (`handleTranspileSnippet`), `GET /api/status` (`handleStatus`). No `sitemap.xml` / `robots.txt` / manifest in `compiler-engine` or `libjruntime` (static search, no hits).
 - Dashboard static check: one surface (no hidden Advanced mode); `Transpile Code` posts to `/api/transpile`; Header/Implementation tabs switch `latestResult`; tooltips on both panels; version badge fed by `/api/status`; status bar reports transpile state. No dead controls found statically; runtime behavior still unverified (shell blocked, no server/tests).
 - Status-header fix (file-only): `handleStatus` now lists all 24 on-disk `libjruntime` headers (`FileIO.h`, `GC.h`, `Runtime.h` added); `TestDashboardStatus` extended to assert the three headers (static, not run — shell blocked).
+
+## Loop Entry — 2026-12-21 (/loop 29m, file-only gap close-out)
+- VISION lowerings re-verified present (static): synchronized `lock_guard` (method + block), `JAVA_NULL_CHECK`, `JAVA_FINALLY`, `java_new`, `getMonitor`, null-checked for-each ranges, forwarding-lambda method refs; `ARCHITECTURE.md` pipeline snippet matches `main.go` collector path.
+- Route manifest static: `GET /`, `POST /api/transpile`, `GET /api/status`; no sitemap/robots/manifest (SPA dev tool, not required). No new P-defects filed.
+- Proposed Tier-3 (unscheduled, not VISION-required): dashboard responsive breakpoints and white-label/dynamic theme hooks; current surface is a single fixed dark theme with no media queries found statically.
+
+## Loop Entry — 2026-12-21 (/loop doc-wide gap extraction, file-only)
+- Cross-doc check: `README.md` 1.2/1.7 + `ARCHITECTURE.md` 2.3/3.x pipeline snippets match `errors.go` collector + `BuildParseTrees` + skip-on-error; `DEPLOY.md` build/test flow current; `SUBMODULES.md` pipeline snippet present; no TODO markers in README/ARCHITECTURE/DEPLOY/SUBMODULES/IDEAS.
+- Dashboard surface re-verified from source: `{{.Version}}` badge via `fetchStatus()` -> `/api/status`; `transpileCode()` -> `/api/transpile`; `switchTab` toggles Header/Implementation; tooltips + status-bar states wired; valid Java sample.
+- Edge CDP `:9222/json/list` `200 OK`; Muse tab present untouched; no tab touch; live `:18081` refused (expected). No new P-defects; no behavior change.

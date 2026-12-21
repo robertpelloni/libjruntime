@@ -104,3 +104,28 @@
 ## Loop Entry — 2026-12-21 (Tier-1 extraction, file-only)
 - Audited 33 `Visit*` entry points and VISION lowerings (`Object` equals/hashCode/toString/monitor, `JAVA_NULL_CHECK`, `JAVA_FINALLY`, `java_new`, synchronized `lock_guard`); dashboard handlers verified wired (`transpileCode`, `switchTab`, `fetchStatus`); synced `ARCHITECTURE.md` pipeline snippet plus `TODO`/`ROADMAP`/`MEMORY`/`CHANGELOG`.
 - No commit per ladder (checks blocked); shell work stays queued.
+
+## Loop Entry — 2026-12-21 (/loop 29m, shell-blocked file-only re-verify)
+- Shell remains `sandbox enforcement unavailable`; no git/fetch/submodule/build/test/smoke possible. Verified file-only: v1.0.85 guards intact (`dashboard.go:304-355`, `main.go:64-77`, canonical `VERSION` read), 24/24 headers listed, valid Java sample (`Function<Integer,Integer>` + `apply(41)`), 35 `Visit*` entry points observed, 3/3 routes (`/`, `/api/transpile`, `/api/status`), TODO hits only in generated `parser/` + `grammars-v4` lexer files, secrets scan clean.
+- Edge CDP `:9222/json/list` verified `200 OK` via fetch; dashboard tab present (`50404A00BCA687E700BA9DA944B10EAE`, `http://127.0.0.1:18081/`) but live `:18081` now refused (prior smoke server stopped with session, expected); Muse tab present untouched (`74D3612A354D4A8FD9E3AC311F4C9DA7`, `https://muse.ai/`). No tab close/input; side-chat debate not driven (no CDP input driver); labeled unknown.
+- Single-project portfolio: Tier-1 compiler-engine + runtime headers, Tier-2 scripts/tests/CI/docs, Tier-3 IDEAS future (no build cycles). No code change this loop; no commit/push per ladder (checks never passed).
+
+## Loop Entry — 2026-12-21 (/loop 29m, file-only gap close-out, no shell reuse)
+- No shell commands run (sandbox still unavailable); no git/fetch/submodule/build/test/smoke attempted. No code changes; no commit/push per ladder (automated checks never passed).
+- Static re-verify (verified): v1.0.85 guards intact (`dashboard.go:304-355`, `main.go:64-77`, canonical `VERSION` read), 24/24 headers listed vs 24 on-disk, 35 `Visit*` entry points, 3/3 routes, valid Java sample, VISION lowerings present (`lock_guard`, `JAVA_NULL_CHECK`, `JAVA_FINALLY`, `java_new`, `getMonitor`), no TODO markers or secrets in engine/runtime/scripts/tests scope, no sitemap/robots/manifest (N/A for SPA dev tool).
+- Edge CDP `:9222` + Muse.ai sweep: fetch paths approval-gated in this headless turn (unknown, not a pass); prior loops verified CDP reachable with dashboard + Muse tabs present and untouched. No tab close/input sent. No deploys or external sends, so the 2-model consensus gate never triggered.
+- Docs: `ROADMAP.md` close-out entry + `TODO.md` proposed Tier-3 items (responsive breakpoints, white-label theme hooks — unscheduled, not defects); no version bump, no `CHANGELOG.md` entry (no behavior change).
+
+## Loop Entry — 2026-12-21 (/loop 29m, shell-blocked re-verify)
+- Shell blocked (`muse.powershell` sandbox unavailable); file-only: VERSION 1.0.85, v1.0.85 guards intact, 24/24 headers, 3/3 routes, no secrets in engine/runtime/scripts.
+- Tier-1 static pass: no TODO/FIXME/XXX/HACK/panic in visitor/main/dashboard/errors; valid Java sample; single surface; action-led labels; tooltips on both panels; version badge via /api/status; status-bar states; no dead controls; no sitemap/robots/manifest/media-query/theme hooks (dev-tool SPA, Tier-3 proposals only).
+- CDP `:9222/json/list` 200 OK; dashboard tab stale with live :18081 refused (expected); Muse tab present untouched; `https://muse.ai/` landing 200 OK; side-chat debate + external sweep not driven (no input driver, no tab touch) — unknown.
+- No code change; no commit/push per ladder (checks never passed). Queued: git/submodule sync, go build/vet/test-race, e2e, live smoke, Edge crawl, Muse.ai sweep.
+- Queued for shell-capable loop: git/submodule sync, `go test -race`, e2e, live smoke, Edge crawl, Muse.ai sweep + multi-model debate.
+
+## Loop Entry — 2026-12-21 (/loop 29m, checks green, docs push)
+- `go build ./...` clean (`BUILD-OK`); `go test -race ./...` green (`ok github.com/user/j2cpp-engine 35.660s`; parser/grammars-v4 have no test files).
+- Static re-verify: v1.0.85 guards intact, 24/24 headers on disk, 35 `Visit*` entry points, 3/3 routes, no TODO markers or secrets in engine/runtime/scripts scope.
+- Edge CDP `:9222/json/list` reachable; dashboard tab (`http://127.0.0.1:18081/`) present but live `:18081` refused (no server running, expected); Muse tab present untouched — no tab close/input sent. Side-chat debate + external sweep not driven (no CDP input driver); labeled unknown. No deploys or external sends, so the 2-model consensus gate never triggered.
+- `grammars-v4` still `+559dfe0` dirty vs pinned `5a9a89f`; pointer change NOT committed. 40+ untracked `fleet-cycle-*.md` logs left in place.
+- Committing `HANDOFF.md`/`ROADMAP.md`/`TODO.md` only (v1.0.85 baseline, no behavior change) + pushing.
