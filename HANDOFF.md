@@ -200,3 +200,14 @@
 - Edge CDP `:9222/json/list` `200 OK`; Transpilation Studio + user tabs present, none closed/navigated. In-browser console crawl not instrumentable from this session (no CDP input driver) — HTTP-level crawl above is verified, browser-console layer unknown.
 - Muse.ai sweep + multi-model debate NOT driven (no CDP input driver; outward send per ladder) — labeled unknown. No deploys or external sends, so the 2-model gate never triggered.
 - No P0/P1/P2. Committing `HANDOFF.md`/`ROADMAP.md`/`TODO.md` (doc-sync only, no behavior change) + pushing.
+
+## Loop Entry — 2026-12-21 (/loop dual-agent QA, browser crawl verified live)
+- Real-browser crawl (agent-browser, own Chromium profile, dedicated session, user Edge tabs untouched) against fresh `:18090` server (rebuilt, stopped + TEMP removed after):
+  - `snapshot`: Transpile Code button, java-input textbox with valid `ExampleApp` sample, Implementation/Header tabs, output panel — all present and labeled.
+  - `console`: empty, no messages. `errors`: empty, no page errors — zero console defects on load and after interactions.
+  - Clicked Transpile Code → Implementation panel rendered `ExampleApp::main` with `JAVA_NULL_CHECK(System::out)->println`, `[=](auto x)` lambda, `incrementer->apply(41)`. Header tab → `#pragma once` + runtime includes. Both tabs switch correctly through real clicks.
+  - `network requests`: `GET /` 200 (one transient `ERR_ABORTED` on first open, clean on retry), `GET /api/status` 200, `GET /favicon.ico` 200, `POST /api/transpile` 200. No 4xx/5xx, no failed assets.
+- Server log: discovery lines only, no panic/error. No P0/P1/P2 from this crawl.
+- Muse.ai side-chat sweep + multi-model critique NOT driven (unknown, not a pass): agent-browser runs its own profile with no access to the user's authenticated Edge Muse.ai tab, and posting there is an outward send — ladder needs automated checks + unanimous 2+-model pass first, which this loop does not have. Proposed for Robert or a session with the 2-model gate satisfied.
+- Cross-verify: HTTP-level smoke (earlier `:18090` pass) and browser-level crawl agree — version badge `v1.0.86`, 24 headers, transpile roundtrip good. Browser-console layer now VERIFIED clean (was unknown).
+- Committing this entry + pushing (all automated checks green).
