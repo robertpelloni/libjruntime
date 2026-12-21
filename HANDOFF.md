@@ -29,6 +29,7 @@
 - Upstream `origin/main` is 6 commits ahead (BUILDER-PROMPT/prompts.txt dedup only, no overlap with this change); pull before push.
 - `grammars-v4` submodule working tree is stripped/sparse at `559dfe0-dirty` vs pinned `5a9a89f`; left untouched pending Robert's restore/bump decision — pointer change NOT committed.
 - 40+ `fleet-cycle-*.md` untracked logs left in place (not committed, not deleted).
+- Addendum: pushed as `fd285a2` (commit `713459e` rebased onto upstream `781584c`). Live-server smoke on `:18081` never returned (job hung, result unknown — handler-level httptest coverage for the same endpoints is green). Muse.ai external sweep and multi-model debate not run from this session (no driver); proposed for Robert or a future loop with browser automation.
 
 ## Loop Entry — 2026-12-21 (uncommitted, code-fixed without runtime verification)
 - Sandbox shell (`muse.powershell`) remains unavailable: `sandbox enforcement unavailable: windows_elevated setup_required`. No `git`, build, `go test`, `e2e_test.sh`, Edge CDP `:9222`, or Muse.ai verification was possible; the fixes below are static-only and unverified at runtime.
