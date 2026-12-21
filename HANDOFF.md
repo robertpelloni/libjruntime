@@ -135,3 +135,17 @@
 - Edge CDP `:9222/json/list` re-fetched `200 OK`: dashboard tab (`50404A00...`, `http://127.0.0.1:18081/`) and all user tabs present, none closed/navigated; smoke ran over direct localhost HTTP, never through a browser tab. CDP `Runtime`/`Log`/`Network`/`Page` listener attach not possible from this session (no input driver); full in-browser crawl stays queued.
 - Muse.ai side-chat sweep + multi-model debate NOT driven (no CDP input/chat driver; posting there is an outward send, so per ladder it stays with Robert or a browser-automation loop); labeled unknown, not a pass. No deploys or external sends made, so the 2-model consensus gate never triggered.
 - Committing this `HANDOFF.md` entry + pushing (checks green).
+
+## Loop Entry — 2026-12-21 (/loop 29m, exhaustive route QA, verified)
+- Coverage matrix (Edge-local HTTP against fresh `:18083`/`:18084` servers, stopped + TEMP removed after; browser-console layer unknown, no instrumentation in this session):
+  - `GET /` -> 200, 8548 chars, brand + `v1.0.85` badge + Transpile button + Header/Implementation tabs + tooltips all present (verified).
+  - `GET /api/status` -> 200, `v1.0.85`, 24 headers, 8 features (verified).
+  - `POST /api/transpile` valid (class + field + ctor) -> `success=true`, header/cpp correct (verified).
+  - `POST` empty / whitespace / missing-field -> `Success:false` `empty Java source` (verified x3).
+  - `POST` malformed (`void oops( {`) -> `Success:false` with `line 1:33 mismatched input` diagnostics (verified).
+  - `POST` invalid JSON -> 400; `GET /api/transpile` -> 405 (verified).
+  - Unknown path -> 200 SPA index (Go `"/"` handler fallback; observed, by-design, not a defect).
+  - Backend log: startup + discovery lines only, no panic/fatal/error (verified).
+- Tooling note (not a defect): WinPS 5.1 `Invoke-WebRequest` throws a client-side NullRef on `GET /` only; `Invoke-RestMethod` works — server side is fine.
+- P-triage: no P0/P1/P2. Muse.ai external sweep + multi-model debate stay unknown for Robert/browser-automation (external send per ladder).
+- Committing this entry + pushing (all automated checks green).
