@@ -129,3 +129,9 @@
 - Edge CDP `:9222/json/list` reachable; dashboard tab (`http://127.0.0.1:18081/`) present but live `:18081` refused (no server running, expected); Muse tab present untouched — no tab close/input sent. Side-chat debate + external sweep not driven (no CDP input driver); labeled unknown. No deploys or external sends, so the 2-model consensus gate never triggered.
 - `grammars-v4` still `+559dfe0` dirty vs pinned `5a9a89f`; pointer change NOT committed. 40+ untracked `fleet-cycle-*.md` logs left in place.
 - Committing `HANDOFF.md`/`ROADMAP.md`/`TODO.md` only (v1.0.85 baseline, no behavior change) + pushing.
+
+## Loop Entry — 2026-12-21 (/loop 29m, dual-agent QA follow-up, verified live)
+- Live dashboard smoke on `:18081` green (fresh binary, server stopped + TEMP removed after): `GET /api/status` -> version `v1.0.85` (corroborated twice after one garbled transcript line), 24 headers incl `FileIO.h`/`GC.h`/`Runtime.h`; `GET /` -> 8550 chars; `POST /api/transpile` (PingApp) -> `success=true`, header has `class PingApp`, cpp has `PingApp::ping`. No console/network defects at HTTP level (no browser instrumentation available in this session).
+- Edge CDP `:9222/json/list` re-fetched `200 OK`: dashboard tab (`50404A00...`, `http://127.0.0.1:18081/`) and all user tabs present, none closed/navigated; smoke ran over direct localhost HTTP, never through a browser tab. CDP `Runtime`/`Log`/`Network`/`Page` listener attach not possible from this session (no input driver); full in-browser crawl stays queued.
+- Muse.ai side-chat sweep + multi-model debate NOT driven (no CDP input/chat driver; posting there is an outward send, so per ladder it stays with Robert or a browser-automation loop); labeled unknown, not a pass. No deploys or external sends made, so the 2-model consensus gate never triggered.
+- Committing this `HANDOFF.md` entry + pushing (checks green).
