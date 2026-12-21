@@ -116,3 +116,6 @@
 - Cross-doc check: `README.md` 1.2/1.7 + `ARCHITECTURE.md` 2.3/3.x pipeline snippets match `errors.go` collector + `BuildParseTrees` + skip-on-error; `DEPLOY.md` build/test flow current; `SUBMODULES.md` pipeline snippet present; no TODO markers in README/ARCHITECTURE/DEPLOY/SUBMODULES/IDEAS.
 - Dashboard surface re-verified from source: `{{.Version}}` badge via `fetchStatus()` -> `/api/status`; `transpileCode()` -> `/api/transpile`; `switchTab` toggles Header/Implementation; tooltips + status-bar states wired; valid Java sample.
 - Edge CDP `:9222/json/list` `200 OK`; Muse tab present untouched; no tab touch; live `:18081` refused (expected). No new P-defects; no behavior change.
+
+## Loop Entry — 2026-12-21 (/loop 29m, v1.0.86 static re-verify, file-only)
+- v1.0.86 intact (static, no behavior change); Edge CDP `200 OK`, dashboard tab stale with `:18081` refused, Muse tab untouched, external sweep unknown; shell-dependent git/build/test/smoke/crawl stay queued. No commit per ladder.

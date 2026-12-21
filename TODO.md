@@ -121,3 +121,8 @@
 - [ ] Proposed (unscheduled): dashboard responsive breakpoints for narrow viewports (no media queries found statically; dev-tool surface, not a defect).
 - [ ] Proposed (unscheduled): white-label/dynamic theme hooks for the dashboard (single fixed dark theme today; not VISION-required).
 - No new P0/P1/P2 defects this loop; runtime verification (build, tests, smoke, Edge crawl, Muse.ai sweep) still blocked.
+
+## Findings — 2026-12-21 (/loop 29m, v1.0.86 static re-verify)
+- v1.0.86 guards hold (static): local-first canonical `VERSION` read, transpile empty/syntax/empty-output guards, 24/24 headers, 3/3 routes, valid Java sample; no secrets or TODO markers in engine/runtime/scripts.
+- Edge CDP `:9222` verified `200 OK`; dashboard tab stale with live `:18081` refused (expected, no server); Muse tab untouched; side-chat debate + external sweep unknown (no input driver).
+- No code change; no commit/push per ladder (checks never passed).
