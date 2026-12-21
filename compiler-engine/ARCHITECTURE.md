@@ -73,9 +73,10 @@ java -jar /usr/local/lib/antlr-4.13.1-complete.jar \
 ```
 
 **Predicate Receiver Normalization:**
-When ANTLR4 generates Go code for grammars containing semantic predicates, some predicate methods may reference `this` instead of the Go receiver identifier `p`. `scripts/generate_parser.sh` automatically applies an automated normalization step using `sed`:
+When ANTLR4 generates Go code for grammars containing semantic predicates, two predicate methods reference `this` instead of the Go receiver identifier `p`. `scripts/generate_parser.sh` automatically applies a normalization step for those two in `compiler-engine/parser/java_parser.go`:
 ```bash
-sed -i 's/\bthis\./p\./g' compiler-engine/parser/*.go
+sed -i 's/this\.IsNotIdentifierAssign/p.IsNotIdentifierAssign/g' compiler-engine/parser/java_parser.go
+sed -i 's/this\.DoLastRecordComponent/p.DoLastRecordComponent/g' compiler-engine/parser/java_parser.go
 ```
 
 The output Go package in `compiler-engine/parser/` exposes:

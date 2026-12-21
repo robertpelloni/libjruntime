@@ -218,7 +218,7 @@ Parser Go bindings can be re-generated at any time using `scripts/generate_parse
 ```bash
 ./scripts/generate_parser.sh
 ```
-This runs `antlr-4.13.1-complete.jar` targeting Go with visitor generation enabled (`-Dlanguage=Go -visitor -package parser -o compiler-engine/parser`) from grammar definitions in `grammars-v4/java/java/` and automatically normalizes receiver predicates (`sed -i 's/\bthis\./p\./g' compiler-engine/parser/*.go`).
+This runs `antlr-4.13.1-complete.jar` targeting Go with visitor generation enabled (`-Dlanguage=Go -visitor -package parser -o compiler-engine/parser`) from grammar definitions in `grammars-v4/java/java/` and automatically normalizes two receiver predicates in `compiler-engine/parser/java_parser.go` (`this.IsNotIdentifierAssign` to `p.IsNotIdentifierAssign`, `this.DoLastRecordComponent` to `p.DoLastRecordComponent`).
 
 Generated bindings in `compiler-engine/parser/`:
 - `java_lexer.go`: Lexer scanning characters into tokens.
@@ -287,7 +287,7 @@ libjruntime/
 ##### 1. `grammars-v4` Integration Points
 - **Grammar Location**: `grammars-v4/java/java/JavaLexer.g4` and `grammars-v4/java/java/JavaParser.g4`.
 - **Code Generation Trigger**: Invoked via `scripts/generate_parser.sh` using ANTLR 4.13.1 targeting Go (`-Dlanguage=Go -visitor`).
-- **Semantic Predicate Normalization**: Post-generation regex normalization (`sed -i 's/\bthis\./p\./g' compiler-engine/parser/*.go`) adapts ANTLR4 Java-style parser receiver predicates to Go pointer syntax.
+- **Semantic Predicate Normalization**: Post-generation normalization in `scripts/generate_parser.sh` adapts two ANTLR4 Java-style parser receiver predicates to Go pointer syntax in `compiler-engine/parser/java_parser.go` (`this.IsNotIdentifierAssign` to `p.IsNotIdentifierAssign`, `this.DoLastRecordComponent` to `p.DoLastRecordComponent`).
 - **Transpiler Consumption**: The generated Go parser artifacts in `compiler-engine/parser/` are directly consumed by `compiler-engine/visitor.go`.
 
 ##### 2. `bdwgc` Integration Points

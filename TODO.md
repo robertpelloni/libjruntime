@@ -88,3 +88,17 @@
 - [x] Implement `java::lang::StringBuilder` with chained appends and `toString()`.
 - [x] Implement static initialization blocks (`static { ... }`) mapped to self-executing lambda runners.
 - [x] Implement `java::lang::Math` in `libjruntime/Math.h` and visitor mapping for Math methods/constants.
+
+## Findings — 2026-12-21 Loop (verified this loop, see below)
+
+### Regression coverage added 2026-12-21 (all passing)
+- [x] `TestDashboardTranspileEmptySource`: blank source returns `Success:false` with `empty Java source`.
+- [x] `TestDashboardTranspileSyntaxError`: malformed Java returns `Success:false` with `syntax error` diagnostics.
+- [x] `TestSyntaxErrorCollector`: clean parse yields nil error; recorded diagnostic surfaces `line:col`.
+- [x] `TestGetProjectVersionCanonical`: version comes only from canonical `VERSION` file (`v`-prefixed, no stale literal).
+
+## Findings — 2026-12-21 Loop (code fixed, runtime verification still blocked)
+- [x] `compiler-engine/dashboard.go` `handleTranspileSnippet` always returns `Success:true` with no syntax-error listener; surface parse failures explicitly instead of emitting empty output. Fixed via `compiler-engine/errors.go` collector, empty-source and empty-output guards, `Success:false` with diagnostics.
+- [x] `compiler-engine/main.go` `processJavaFile` and dashboard path attach no ANTLR error listener (`RemoveErrorListeners`/`ConsoleErrorListener` per `README.md` bootstrap); wire consistent diagnostics before writing `.h`/`.cpp`. Fixed: both paths attach the shared collector, set `BuildParseTrees = true`, and skip emission on syntax errors.
+- [x] `compiler-engine/dashboard.go` `getProjectVersion()` hardcodes fallback `v1.0.84`; keep canonical `VERSION` file as the single source and surface read failure instead of a stale literal. Fixed: `getProjectVersion() (string, error)` reads only `../VERSION`/`VERSION`; status and index surfaces render `unknown (...)` on failure.
+- [x] Dashboard sample in `dashboardHTML` uses Java lambda assigned to `auto` (`auto incrementer = (x) -> x + 1;`), which is not valid Java; replace with a valid Java snippet so the default surface transpiles cleanly. Fixed: sample now uses `Function<Integer, Integer> incrementer = (x) -> x + 1` with `apply(41)`.

@@ -161,9 +161,10 @@ java -jar /usr/local/lib/antlr-4.13.1-complete.jar \
 ```
 
 **Normalization Step:**
-ANTLR4's Go target generates parser receiver variables like `p` while some predicate helper methods reference `this`. `scripts/generate_parser.sh` automatically normalizes `this` predicates to `p` using `sed` to ensure clean Go compilation:
+ANTLR4's Go target generates parser receiver variables like `p` while two predicate helper methods reference `this`. `scripts/generate_parser.sh` automatically normalizes those two predicates in `compiler-engine/parser/java_parser.go` to ensure clean Go compilation:
 ```bash
-sed -i 's/\bthis\./p\./g' compiler-engine/parser/*.go
+sed -i 's/this\.IsNotIdentifierAssign/p.IsNotIdentifierAssign/g' compiler-engine/parser/java_parser.go
+sed -i 's/this\.DoLastRecordComponent/p.DoLastRecordComponent/g' compiler-engine/parser/java_parser.go
 ```
 
 ### Initial Transpiler CLI Stream Setup
@@ -196,7 +197,7 @@ tree := p.CompilationUnit()
 ### Implementation Checklist for `grammars-v4`
 - [x] Integrate official `grammars-v4/java/java/JavaLexer.g4` and `JavaParser.g4`.
 - [x] Configure code generation targeting Go (`-Dlanguage=Go -visitor -package parser`).
-- [x] Implement automated predicate normalization (`sed -i 's/\bthis\./p\./g'`).
+- [x] Implement automated predicate normalization for `IsNotIdentifierAssign` and `DoLastRecordComponent` in `compiler-engine/parser/java_parser.go`.
 - [x] Wire parse tree reduction via `CppTranspilerVisitor` extending `BaseJavaParserVisitor`.
 
 ---

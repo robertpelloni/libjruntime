@@ -199,11 +199,12 @@ const dashboardHTML = `<!DOCTYPE html>
                 </div>
             </div>
             <div class="editor-area">
-                <textarea id="java-input" spellcheck="false">public class ExampleApp {
+                <textarea id="java-input" spellcheck="false">import java.util.function.Function;
+public class ExampleApp {
     public static void main(String[] args) {
         System.out.println("Hello, libjruntime!");
-        auto incrementer = (x) -> x + 1;
-        int res = incrementer(41);
+        Function<Integer, Integer> incrementer = (x) -> x + 1;
+        int res = incrementer.apply(41);
         System.out.println(res);
     }
 }</textarea>
@@ -300,8 +301,15 @@ func handleTranspileSnippet(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if strings.TrimSpace(req.Source) == "" {
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(TranspileResponse{Success: false, Error: "empty Java source"})
+		return
+	}
+
 	tempDir, err := os.MkdirTemp("", "j2cpp_dash_*")
 	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(TranspileResponse{Success: false, Error: err.Error()})
 		return
 	}
@@ -309,9 +317,19 @@ func handleTranspileSnippet(w http.ResponseWriter, r *http.Request) {
 
 	input := antlr.NewInputStream(req.Source)
 	lexer := parser.NewJavaLexer(input)
+	collector := newSyntaxErrorCollector()
+	attachCollector(collector, lexer)
 	stream := antlr.NewCommonTokenStream(lexer, antlr.TokenDefaultChannel)
 	p := parser.NewJavaParser(stream)
+	p.BuildParseTrees = true
+	attachCollector(collector, p)
 	tree := p.CompilationUnit()
+
+	if err := collector.Err(); err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(TranspileResponse{Success: false, Error: err.Error()})
+		return
+	}
 
 	visitor := NewCppTranspilerVisitor(tempDir)
 	visitor.Visit(tree)
@@ -330,6 +348,12 @@ func handleTranspileSnippet(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	if strings.TrimSpace(headerContent) == "" && strings.TrimSpace(cppContent) == "" {
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(TranspileResponse{Success: false, Error: "transpiler emitted no output for the given source"})
+		return
+	}
+
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(TranspileResponse{
 		Success: true,
@@ -338,22 +362,27 @@ func handleTranspileSnippet(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-func getProjectVersion() string {
+func getProjectVersion() (string, error) {
 	for _, p := range []string{"../VERSION", "VERSION"} {
-		if data, err := os.ReadFile(p); err == nil {
-			v := strings.TrimSpace(string(data))
-			if v != "" {
-				return "v" + v
-			}
+		data, err := os.ReadFile(p)
+		if err != nil {
+			continue
+		}
+		if v := strings.TrimSpace(string(data)); v != "" {
+			return "v" + v, nil
 		}
 	}
-	return "v1.0.84"
+	return "", fmt.Errorf("canonical VERSION file not found or empty (tried ../VERSION, VERSION)")
 }
 
 func handleStatus(w http.ResponseWriter, r *http.Request) {
+	version, err := getProjectVersion()
+	if err != nil {
+		version = "unknown (" + err.Error() + ")"
+	}
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(StatusResponse{
-		Version: getProjectVersion(),
+		Version: version,
 		RuntimeHeaders: []string{
 			"Object.h", "String.h", "StringBuilder.h", "Array.h", "ArrayList.h",
 			"LinkedList.h", "Collections.h", "HashMap.h", "HashSet.h", "Boxes.h", "Math.h", "System.h",
@@ -377,8 +406,12 @@ func startDashboardServer(port int) error {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		version, err := getProjectVersion()
+		if err != nil {
+			version = "unknown (" + err.Error() + ")"
+		}
 		_ = tmpl.Execute(w, map[string]string{
-			"Version": getProjectVersion(),
+			"Version": version,
 		})
 	})
 	mux.HandleFunc("/api/transpile", handleTranspileSnippet)

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.85
+- Hardened transpiler error surfaces in `compiler-engine/errors.go`, `main.go`, `dashboard.go`:
+  - Shared ANTLR syntax-error collector on lexer and parser; batch mode skips file emission, dashboard returns `Success:false` with `line:col` diagnostics.
+  - Empty-source and empty-output requests rejected explicitly instead of emitting empty results.
+  - Canonical `VERSION` file is the single version source; stale `v1.0.84` fallback removed.
+  - Dashboard default sample fixed to valid Java (`Function<Integer, Integer>` + `apply(41)`).
+- Added dashboard regression tests (`TestDashboardTranspileEmptySource`, `TestDashboardTranspileSyntaxError`, `TestSyntaxErrorCollector`, `TestGetProjectVersionCanonical`); full `go test -race ./...` green.
+
 ## 1.0.84
 - Refactored Dashboard Templating and Version Handling in `compiler-engine/dashboard.go`:
   - Migrated embedded dashboard rendering to standard `html/template` with dynamic `{{.Version}}` interpolation.

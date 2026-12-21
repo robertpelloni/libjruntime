@@ -74,3 +74,73 @@ public class PingApp {
 		t.Errorf("Expected ping method definition in cpp, got:\n%s", resp.Cpp)
 	}
 }
+
+func TestDashboardTranspileEmptySource(t *testing.T) {
+	reqBody, _ := json.Marshal(TranspileRequest{Source: "   "})
+	req, err := http.NewRequest("POST", "/api/transpile", bytes.NewBuffer(reqBody))
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+
+	rr := httptest.NewRecorder()
+	http.HandlerFunc(handleTranspileSnippet).ServeHTTP(rr, req)
+
+	var resp TranspileResponse
+	if err := json.Unmarshal(rr.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("Failed to decode transpile response: %v", err)
+	}
+	if resp.Success {
+		t.Errorf("Expected failure for empty source, got success")
+	}
+	if !strings.Contains(resp.Error, "empty Java source") {
+		t.Errorf("Expected empty-source diagnostic, got: %q", resp.Error)
+	}
+}
+
+func TestDashboardTranspileSyntaxError(t *testing.T) {
+	broken := "public class Broken { public void foo( { } }"
+	reqBody, _ := json.Marshal(TranspileRequest{Source: broken})
+	req, err := http.NewRequest("POST", "/api/transpile", bytes.NewBuffer(reqBody))
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+
+	rr := httptest.NewRecorder()
+	http.HandlerFunc(handleTranspileSnippet).ServeHTTP(rr, req)
+
+	var resp TranspileResponse
+	if err := json.Unmarshal(rr.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("Failed to decode transpile response: %v", err)
+	}
+	if resp.Success {
+		t.Fatalf("Expected syntax-error failure, got success with header:\n%s", resp.Header)
+	}
+	if !strings.Contains(resp.Error, "syntax error") {
+		t.Errorf("Expected syntax-error diagnostic, got: %q", resp.Error)
+	}
+}
+
+func TestSyntaxErrorCollector(t *testing.T) {
+	c := newSyntaxErrorCollector()
+	if err := c.Err(); err != nil {
+		t.Fatalf("Expected nil error for clean parse, got: %v", err)
+	}
+	c.SyntaxError(nil, nil, 3, 7, "mismatched input", nil)
+	if err := c.Err(); err == nil {
+		t.Fatalf("Expected diagnostic error after SyntaxError, got nil")
+	} else if !strings.Contains(err.Error(), "line 3:7") {
+		t.Errorf("Expected line:col in diagnostic, got: %v", err)
+	}
+}
+
+func TestGetProjectVersionCanonical(t *testing.T) {
+	v, err := getProjectVersion()
+	if err != nil {
+		t.Fatalf("Expected canonical VERSION read, got error: %v", err)
+	}
+	if !strings.HasPrefix(v, "v") || len(v) < 2 {
+		t.Errorf("Expected v-prefixed version from canonical file, got: %q", v)
+	}
+}

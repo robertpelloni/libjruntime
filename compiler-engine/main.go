@@ -62,10 +62,19 @@ func processJavaFile(javaFile string, outDir string) {
 	}
 
 	lexer := parser.NewJavaLexer(input)
+	collector := newSyntaxErrorCollector()
+	attachCollector(collector, lexer)
 	stream := antlr.NewCommonTokenStream(lexer, antlr.TokenDefaultChannel)
 	p := parser.NewJavaParser(stream)
+	p.BuildParseTrees = true
+	attachCollector(collector, p)
 
 	tree := p.CompilationUnit()
+
+	if err := collector.Err(); err != nil {
+		log.Printf("Skipping %s: %v", javaFile, err)
+		return
+	}
 
 	visitor := NewCppTranspilerVisitor(outDir)
 	visitor.Visit(tree)
