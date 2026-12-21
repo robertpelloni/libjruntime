@@ -96,3 +96,13 @@
 
 ## Milestone 4: Multi-threading & Advanced Tooling (v2.0.0)
 - [x] Real-time transpilation dashboard and interactive developer CLI tools (`compiler-engine -dashboard`).
+
+## Loop Entry — 2026-12-21 (doc parity, file-only)
+- Bootstrap docs now match the v1.0.85 collector path (`README.md` 1.2/1.7, `ARCHITECTURE.md` 2.3); no behavior change, runtime verification still blocked.
+- Tier-1 gap extraction (file-only): 33 visitor entry points cover classes, interfaces, constructors, methods, fields, statements, lambdas, and method refs; VISION lowerings present (`Object` equals/hashCode/toString/monitor, `JAVA_NULL_CHECK`, `JAVA_FINALLY`, `java_new`); dashboard controls fully wired; `ARCHITECTURE.md` file-pipeline snippet synced.
+
+## Loop Entry — 2026-12-21 (static re-audit, shell-blocked)
+- Preserved v1.0.85 static checks: `errors.go` collector, batch + dashboard `Success:false` guards, canonical `VERSION` read, valid Java dashboard sample.
+- Route manifest (static, from `compiler-engine/dashboard.go` + `ARCHITECTURE.md`): `GET /` (dashboard SPA), `POST /api/transpile` (`handleTranspileSnippet`), `GET /api/status` (`handleStatus`). No `sitemap.xml` / `robots.txt` / manifest in `compiler-engine` or `libjruntime` (static search, no hits).
+- Dashboard static check: one surface (no hidden Advanced mode); `Transpile Code` posts to `/api/transpile`; Header/Implementation tabs switch `latestResult`; tooltips on both panels; version badge fed by `/api/status`; status bar reports transpile state. No dead controls found statically; runtime behavior still unverified (shell blocked, no server/tests).
+- Status-header fix (file-only): `handleStatus` now lists all 24 on-disk `libjruntime` headers (`FileIO.h`, `GC.h`, `Runtime.h` added); `TestDashboardStatus` extended to assert the three headers (static, not run — shell blocked).

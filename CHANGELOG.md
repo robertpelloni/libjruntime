@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Doc parity only: `README.md` 1.2/1.7 and `compiler-engine/ARCHITECTURE.md` 2.3 now document the shared `syntaxErrorCollector` instead of the retired console listener.
+- Doc parity only: `ARCHITECTURE.md` file-pipeline snippet now documents collector + `BuildParseTrees` + skip-on-error.
+- Fixed `/api/status` `RuntimeHeaders` to list all 24 on-disk `libjruntime` headers (`FileIO.h`, `GC.h`, `Runtime.h` added); extended `TestDashboardStatus` to assert the three headers.
+
 ## 1.0.85
 - Hardened transpiler error surfaces in `compiler-engine/errors.go`, `main.go`, `dashboard.go`:
   - Shared ANTLR syntax-error collector on lexer and parser; batch mode skips file emission, dashboard returns `Success:false` with `line:col` diagnostics.

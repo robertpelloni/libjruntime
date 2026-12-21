@@ -387,7 +387,7 @@ func handleStatus(w http.ResponseWriter, r *http.Request) {
 			"Object.h", "String.h", "StringBuilder.h", "Array.h", "ArrayList.h",
 			"LinkedList.h", "Collections.h", "HashMap.h", "HashSet.h", "Boxes.h", "Math.h", "System.h",
 			"Exceptions.h", "FinallyGuard.h", "Thread.h", "Atomic.h", "Lock.h", "Functions.h",
-			"Stream.h", "Class.h", "Optional.h",
+			"Stream.h", "Class.h", "Optional.h", "FileIO.h", "GC.h", "Runtime.h",
 		},
 		Features: []string{
 			"Class & Interface Inheritance", "Constructors & Chaining",

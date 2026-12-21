@@ -105,12 +105,16 @@ tokenStream := antlr.NewCommonTokenStream(lexer, antlr.TokenDefaultChannel)
 javaParser := parser.NewJavaParser(tokenStream)
 javaParser.BuildParseTrees = true
 
-// Attach error listener for syntax reporting
-javaParser.RemoveErrorListeners()
-javaParser.AddErrorListener(antlr.NewConsoleErrorListener())
+// Attach shared syntax-error collector (compiler-engine/errors.go) on lexer and parser
+collector := newSyntaxErrorCollector()
+attachCollector(collector, lexer, javaParser)
 
 // 4. Parse starting from root rule compilationUnit
 tree := javaParser.CompilationUnit()
+if err := collector.Err(); err != nil {
+    // batch and dashboard paths skip emission and surface line:col diagnostics
+    return
+}
 
 // 5. Walk tree with custom transpiler visitor configured with output directory
 visitor := NewCppTranspilerVisitor(outDir)
@@ -300,10 +304,18 @@ func processJavaFile(javaFile string, outDir string) {
     }
 
     lexer := parser.NewJavaLexer(input)
+    collector := newSyntaxErrorCollector()
+    attachCollector(collector, lexer)
     stream := antlr.NewCommonTokenStream(lexer, antlr.TokenDefaultChannel)
     p := parser.NewJavaParser(stream)
+    p.BuildParseTrees = true
+    attachCollector(collector, p)
 
     tree := p.CompilationUnit()
+    if err := collector.Err(); err != nil {
+        log.Printf("Skipping %s: %v", javaFile, err)
+        return
+    }
 
     visitor := NewCppTranspilerVisitor(outDir)
     visitor.Visit(tree)

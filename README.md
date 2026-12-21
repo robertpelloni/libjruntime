@@ -61,12 +61,15 @@ func TranspileJava(javaSource, outDir string) (headerCode, cppCode string, err e
     p := parser.NewJavaParser(tokens)
     p.BuildParseTrees = true
 
-    // 4. Attach error listeners for syntax validation
-    p.RemoveErrorListeners()
-    p.AddErrorListener(antlr.NewConsoleErrorListener())
+    // 4. Attach shared syntax-error collector on lexer and parser
+    collector := newSyntaxErrorCollector()
+    attachCollector(collector, lexer, p)
 
     // 5. Parse starting at compilationUnit root grammar rule
     tree := p.CompilationUnit()
+    if err := collector.Err(); err != nil {
+        return "", "", err
+    }
 
     // 6. Execute AST reduction with CppTranspilerVisitor configured with target output directory
     visitor := NewCppTranspilerVisitor(outDir)
@@ -265,7 +268,7 @@ The Go transpiler CLI operates as an end-to-end multi-pass compiler driver conne
    - `parser.NewJavaParser(tokens)` instantiates the syntactic rule engine.
    - Calling `p.CompilationUnit()` parses the stream starting at the top-level compilation unit rule (`compilationUnit`), building an AST parse tree in memory.
 4. **Syntax Error Handling & Listener Attachments**:
-   - Custom diagnostic listeners implementing `antlr.ErrorListener` (or `antlr.NewConsoleErrorListener()`) intercept syntax errors, lexical anomalies, and mismatched tokens, providing exact line/column diagnostics.
+   - Shared `syntaxErrorCollector` (`compiler-engine/errors.go`) replaces console listeners on both lexer and parser; batch and dashboard paths skip emission and return `Success:false` with exact `line:col` diagnostics.
 5. **AST Visitor Traversal & Code Synthesis**:
    - `CppTranspilerVisitor` walks the AST nodes (`VisitClassDeclaration`, `VisitMethodDeclaration`, etc.).
    - Header definitions (`.h`) and implementation bodies (`.cpp`) are emitted in tandem into in-memory string buffers and written to disk or returned to the interactive dashboard.

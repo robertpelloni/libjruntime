@@ -102,3 +102,17 @@
 - [x] `compiler-engine/main.go` `processJavaFile` and dashboard path attach no ANTLR error listener (`RemoveErrorListeners`/`ConsoleErrorListener` per `README.md` bootstrap); wire consistent diagnostics before writing `.h`/`.cpp`. Fixed: both paths attach the shared collector, set `BuildParseTrees = true`, and skip emission on syntax errors.
 - [x] `compiler-engine/dashboard.go` `getProjectVersion()` hardcodes fallback `v1.0.84`; keep canonical `VERSION` file as the single source and surface read failure instead of a stale literal. Fixed: `getProjectVersion() (string, error)` reads only `../VERSION`/`VERSION`; status and index surfaces render `unknown (...)` on failure.
 - [x] Dashboard sample in `dashboardHTML` uses Java lambda assigned to `auto` (`auto incrementer = (x) -> x + 1;`), which is not valid Java; replace with a valid Java snippet so the default surface transpiles cleanly. Fixed: sample now uses `Function<Integer, Integer> incrementer = (x) -> x + 1` with `apply(41)`.
+
+## Findings — 2026-12-21 Loop (static re-audit, no shell)
+- Preserved v1.0.85 checks (static, not re-run): `TestDashboardTranspileEmptySource`, `TestDashboardTranspileSyntaxError`, `TestSyntaxErrorCollector`, `TestGetProjectVersionCanonical`.
+- Route manifest verified static: `GET /`, `POST /api/transpile`, `GET /api/status` (`compiler-engine/dashboard.go:407,417,418`); docs match (`ARCHITECTURE.md:329-331`). No sitemap/robots/manifest in `compiler-engine` or `libjruntime`.
+- Dashboard static pass: single surface, `Transpile Code` -> `/api/transpile`, Header/Implementation tabs, panel tooltips, version badge from `/api/status`, status-bar states. No new gaps filed; runtime verification (server smoke, `go test`, e2e, Edge crawl, Muse.ai sweep) still blocked by sandbox.
+
+## Findings — 2026-12-21 Loop (doc parity, file-only)
+- [x] Sync bootstrap docs (`README.md` 1.2/1.7, `ARCHITECTURE.md` 2.3) from retired console listener to shared `syntaxErrorCollector`, matching `errors.go`/`main.go`/`dashboard.go`.
+- [x] Sync `ARCHITECTURE.md` file-pipeline snippet to collector + `BuildParseTrees` + skip-on-error (`main.go:64-77`); verify 33 visitor entry points, `JAVA_NULL_CHECK`/`JAVA_FINALLY`/`java_new`/monitor lowerings, and dashboard handlers (`transpileCode`, `switchTab`, `fetchStatus`) all wired with no dead controls.
+
+## Findings — 2026-12-21 Loop (Tier-1/Tier-2 static advance, file-only)
+- [x] `/api/status` `RuntimeHeaders` omitted real headers present in `libjruntime/`: `FileIO.h`, `GC.h`, `Runtime.h` (24 `.h` files on disk vs 21 listed). Fixed in `compiler-engine/dashboard.go` `handleStatus`; runtime response check still blocked (no server/shell).
+- [x] Core engine static scan: no `TODO|FIXME|XXX|HACK|unimplemented|panic("not implemented")` in `main.go`/`visitor.go`/`dashboard.go`/`errors.go`.
+- [x] Affordance static pass: no disabled controls; labels are action-led (`Transpile Code`, `Implementation (.cpp)`, `Header (.h)`); both panels carry explanatory tooltips; no jargon `Process`/`Submit` buttons found.

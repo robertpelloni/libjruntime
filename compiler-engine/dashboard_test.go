@@ -34,6 +34,18 @@ func TestDashboardStatus(t *testing.T) {
 	if len(resp.RuntimeHeaders) == 0 {
 		t.Errorf("Expected runtime headers list in status response")
 	}
+	for _, want := range []string{"FileIO.h", "GC.h", "Runtime.h"} {
+		found := false
+		for _, h := range resp.RuntimeHeaders {
+			if h == want {
+				found = true
+				break
+			}
+		}
+		if !found {
+			t.Errorf("Expected runtime headers to include %s, got %v", want, resp.RuntimeHeaders)
+		}
+	}
 }
 
 func TestDashboardTranspile(t *testing.T) {
