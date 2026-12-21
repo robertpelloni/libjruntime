@@ -95,6 +95,12 @@
 - `CHANGELOG.md` Unreleased extended with the `RuntimeHeaders` fix line.
 - Live dashboard smoke (`:18081`) did NOT complete: the smoke job was terminated by runtime wait-limit before producing output; no orphan `j2cpp-smoke.exe` process left behind (verified), TEMP binary removed. Server smoke stays queued for a shell-capable loop; handler-level `httptest` coverage for the same endpoints is green. Committing the 9 verified files (excluding `grammars-v4` pointer) + pushing.
 
+## Loop Entry — 2026-12-21 (smoke retry, verified live)
+- Rebuilt smoke binary (warm cache) and re-ran live server on `:18081`, all green: `GET /api/status` → `v1.0.85`, 24 headers incl `GC.h`; `GET /` → 8548 chars containing brand + `v1.0.85`; `POST /api/transpile` (PingApp) → `success=true`, header contains `class PingApp`, cpp contains `PingApp::ping`. (First attempt hit a WinPS `Invoke-WebRequest` client-side null-ref on `GET /` only; retried with `Invoke-RestMethod`, no server fault.) Server stopped, TEMP binary removed, no orphans.
+- Native `e2e_test.sh` confirmed unrunnable on this host: `bdwgc/.libs/libgc.so` absent (gcc present but no Boehm shared lib) — stays owned by GitHub Actions CI (ubuntu).
+- `grammars-v4` lock re-checked: `index.lock` still present, holder PID 109172 still alive — restore stays blocked per safety rules, pointer still uncommitted. Needs Robert (clear stale holder) or a maintenance session.
+- Edge CDP `:9222` reachable with Muse tab present/untouched; full route crawl and Muse.ai side-chat sweep + multi-model debate NOT drivable from this session (no CDP input/chat driver) — labeled unknown, proposed for a browser-automation loop. No deploys or external sends were made, so the 2-model consensus gate never triggered.
+
 ## Loop Entry — 2026-12-21 (Tier-1 extraction, file-only)
 - Audited 33 `Visit*` entry points and VISION lowerings (`Object` equals/hashCode/toString/monitor, `JAVA_NULL_CHECK`, `JAVA_FINALLY`, `java_new`, synchronized `lock_guard`); dashboard handlers verified wired (`transpileCode`, `switchTab`, `fetchStatus`); synced `ARCHITECTURE.md` pipeline snippet plus `TODO`/`ROADMAP`/`MEMORY`/`CHANGELOG`.
 - No commit per ladder (checks blocked); shell work stays queued.
