@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -154,5 +156,51 @@ func TestGetProjectVersionCanonical(t *testing.T) {
 	}
 	if !strings.HasPrefix(v, "v") || len(v) < 2 {
 		t.Errorf("Expected v-prefixed version from canonical file, got: %q", v)
+	}
+}
+
+func TestGetProjectVersionLocalPref(t *testing.T) {
+	cwd, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		if err := os.Chdir(cwd); err != nil {
+			t.Fatal(err)
+		}
+	}()
+	root := t.TempDir()
+	sub := filepath.Join(root, "sub")
+	if err := os.Mkdir(sub, 0755); err != nil {
+		t.Fatal(err)
+	}
+	// Parent carries a foreign v-prefixed version (must never leak in).
+	if err := os.WriteFile(filepath.Join(root, "VERSION"), []byte("v9.9.9-parent\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	// Local unprefixed VERSION must win over the parent file.
+	if err := os.WriteFile(filepath.Join(sub, "VERSION"), []byte("1.2.3-local\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chdir(sub); err != nil {
+		t.Fatal(err)
+	}
+	v, err := getProjectVersion()
+	if err != nil {
+		t.Fatalf("Expected local VERSION read, got error: %v", err)
+	}
+	if v != "v1.2.3-local" {
+		t.Errorf("Expected project-local VERSION to win, got: %q", v)
+	}
+	// A v-prefixed file must be returned as-is, never double-prefixed.
+	if err := os.WriteFile(filepath.Join(sub, "VERSION"), []byte("v4.5.6\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	v, err = getProjectVersion()
+	if err != nil {
+		t.Fatalf("Expected prefixed VERSION read, got error: %v", err)
+	}
+	if v != "v4.5.6" {
+		t.Errorf("Expected no double-v prefix, got: %q", v)
 	}
 }

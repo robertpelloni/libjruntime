@@ -363,16 +363,22 @@ func handleTranspileSnippet(w http.ResponseWriter, r *http.Request) {
 }
 
 func getProjectVersion() (string, error) {
-	for _, p := range []string{"../VERSION", "VERSION"} {
+	// Prefer the project-local VERSION (cwd) so a parent workspace VERSION
+	// from another project is never picked up when launched from the repo root.
+	for _, p := range []string{"VERSION", "../VERSION"} {
 		data, err := os.ReadFile(p)
 		if err != nil {
 			continue
 		}
 		if v := strings.TrimSpace(string(data)); v != "" {
+			// Never double the prefix: some VERSION files already carry "v".
+			if strings.HasPrefix(v, "v") {
+				return v, nil
+			}
 			return "v" + v, nil
 		}
 	}
-	return "", fmt.Errorf("canonical VERSION file not found or empty (tried ../VERSION, VERSION)")
+	return "", fmt.Errorf("canonical VERSION file not found or empty (tried VERSION, ../VERSION)")
 }
 
 func handleStatus(w http.ResponseWriter, r *http.Request) {

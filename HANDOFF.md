@@ -149,3 +149,10 @@
 - Tooling note (not a defect): WinPS 5.1 `Invoke-WebRequest` throws a client-side NullRef on `GET /` only; `Invoke-RestMethod` works — server side is fine.
 - P-triage: no P0/P1/P2. Muse.ai external sweep + multi-model debate stay unknown for Robert/browser-automation (external send per ladder).
 - Committing this entry + pushing (all automated checks green).
+
+## Loop Entry — 2026-12-21 (P1 found by CDP crawl: version-resolution fix 1.0.86)
+- P1 defect (verified, was hidden from HTTP-only QA): `getProjectVersion()` tried `../VERSION` first and always prepended `v`. Launched from the repo root it read the PARENT workspace `VERSION` (`v5.415.0`, another project) and surfaced `vv5.415.0` in the badge. Proven in-engine: badge char-sum 583/len 9 from root cwd; served index was 8550 chars (+2 vs the 8548 baseline). Launches from `compiler-engine/` were unaffected, which is why HTTP-only QA kept passing.
+- Fix (no behavior change otherwise): lookup order `VERSION` then `../VERSION`; return v-prefixed content as-is. New `TestGetProjectVersionLocalPref` covers local-wins + no-double-prefix. Bumped `VERSION` to 1.0.86, `CHANGELOG.md` entry added.
+- Verified: `go build ./...` clean; `go test -race ./...` green including the new test; vet shows only the pre-existing generated-parser warnings.
+- NOT re-verified live: a follow-up dual-cwd live check (fresh servers + CDP badge read) was refused at the approval gate. To finish the proof, Robert can approve one re-run of the staged check, or accept the suite-green state. The staged driver `_cdp-qa-tmp.ps1` is removed; no servers or tabs left behind by this loop.
+- Muse.ai sweep + multi-model debate remain unknown (external send per ladder).

@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+
+## 1.0.86
+- Fixed cwd-dependent version resolution in `compiler-engine/dashboard.go` `getProjectVersion()`: prefer project-local `VERSION` over `../VERSION` so a parent workspace VERSION from another project is never picked up (found live: badge rendered `vv5.415.0` when launched from the repo root). Never double the `v` prefix when the file already carries one.
+- Added `TestGetProjectVersionLocalPref` regression test (local-wins + no-double-prefix).
 - Doc parity only: `README.md` 1.2/1.7 and `compiler-engine/ARCHITECTURE.md` 2.3 now document the shared `syntaxErrorCollector` instead of the retired console listener.
 - Doc parity only: `ARCHITECTURE.md` file-pipeline snippet now documents collector + `BuildParseTrees` + skip-on-error.
 - Fixed `/api/status` `RuntimeHeaders` to list all 24 on-disk `libjruntime` headers (`FileIO.h`, `GC.h`, `Runtime.h` added); extended `TestDashboardStatus` to assert the three headers.
