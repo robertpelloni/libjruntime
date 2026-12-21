@@ -119,3 +119,17 @@
 
 ## Loop Entry — 2026-12-21 (/loop 29m, v1.0.86 static re-verify, file-only)
 - v1.0.86 intact (static, no behavior change); Edge CDP `200 OK`, dashboard tab stale with `:18081` refused, Muse tab untouched, external sweep unknown; shell-dependent git/build/test/smoke/crawl stay queued. No commit per ladder.
+
+## Loop Entry — 2026-12-21 (/loop docs + static gap closure, file-only, shell-blocked)
+- Static gap closure (verified file-only, no behavior change): `VERSION` is `1.0.86`; `getProjectVersion()` local-`VERSION`-first with no double-`v`; transpile guards intact (empty-source reject, lexer+parser collector, `BuildParseTrees=true`, `Success:false` on syntax/empty output); 3/3 routes (`/`, `/api/transpile`, `/api/status`); 24/24 `RuntimeHeaders`; valid Java sample; single surface, no hidden Advanced mode.
+- Blockers recorded: shell `windows_elevated setup_required` (no git/build/test/smoke retry); native `e2e_test.sh` stays with Linux CI; Muse.ai sweep + multi-model debate unknown (no input driver; outward send per ladder). No commit/push per ladder.
+
+## Loop Entry — 2026-12-21 (/loop exhaustive QA via file + web_fetch only, shell not retried)
+- Route manifest (static, from `dashboard.go:412-424`): `GET /`, `POST /api/transpile`, `GET /api/status` — no sitemap/robots (dev-tool SPA, not a defect).
+- Live check (web_fetch only, no tabs touched): CDP `:9222/json/list` `200 OK` (cache hit, same payload incl. dashboard tab `50404A00…`); `GET /` and `GET /api/status` on `:18081` both refused `os error 10061` (no server running, expected). `POST /api/transpile` not drivable via GET-only fetch and needs a live server; stays queued with full control crawl.
+- Muse.ai sweep + multi-model debate: unknown (Muse tab present per prior full CDP read; no tab input sent; external fetch is approval-gated). No deploys/external sends, so the 2-model gate never triggered. No commit/push per ladder.
+
+## Loop Entry — 2026-12-21 (/loop file-only re-verify + doc sync, v1.0.86 intact)
+- Static hold (file-only, no behavior change): `VERSION` `1.0.86`; local-first version read; transpile guards; 24/24 headers; 3/3 routes; valid Java sample; single surface.
+- Live (web tools only): CDP `:9222` `200 OK`, dashboard tab present untouched; `:18081` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (no input driver; outward send per ladder).
+- Blocker: shell `windows_elevated setup_required` (owner: runtime/host setup); e2e stays with Linux CI. No commit/push per ladder.

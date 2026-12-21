@@ -126,3 +126,18 @@
 - v1.0.86 guards hold (static): local-first canonical `VERSION` read, transpile empty/syntax/empty-output guards, 24/24 headers, 3/3 routes, valid Java sample; no secrets or TODO markers in engine/runtime/scripts.
 - Edge CDP `:9222` verified `200 OK`; dashboard tab stale with live `:18081` refused (expected, no server); Muse tab untouched; side-chat debate + external sweep unknown (no input driver).
 - No code change; no commit/push per ladder (checks never passed).
+
+## Findings — 2026-12-21 (/loop docs + static gap closure, file-only, shell-blocked)
+- Static gap closure holds (file-only, no behavior change): `VERSION` `1.0.86`; `getProjectVersion()` local-first, no double-`v`; 3/3 routes; 24/24 headers; valid Java sample; single surface, action-led labels, tooltips + status-bar wired; no dead controls.
+- Blockers: shell `windows_elevated setup_required` (git/build/test/smoke not retried); native `e2e_test.sh` with Linux CI; Muse.ai sweep + multi-model debate unknown (no input driver; outward send per ladder).
+- No code change; no commit/push per ladder (checks never passed).
+
+## Findings — 2026-12-21 (/loop exhaustive QA via file + web_fetch only, shell not retried)
+- Routes static-verified (`dashboard.go:412-424`): `GET /`, `POST /api/transpile`, `GET /api/status`; live `GET /` + `GET /api/status` refused `10061` (no server); `POST /api/transpile` needs live server + POST driver — queued.
+- CDP `:9222` `200 OK`; dashboard tab present, no tabs touched. Muse.ai sweep + debate unknown (no input driver; external fetch approval-gated).
+- No code change; no commit/push per ladder.
+
+## Findings — 2026-12-21 (/loop file-only re-verify + doc sync)
+- v1.0.86 guards hold (file-only): local-first `VERSION`, transpile empty/syntax/empty-output guards, 24/24 headers, 3/3 routes, valid Java sample; no secrets or TODO markers in engine/runtime/scripts/tests scope.
+- Edge CDP `:9222` `200 OK` (dashboard tab present, untouched); `:18081` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (no input driver; outward send per ladder).
+- Blocker: shell `windows_elevated setup_required` (owner: runtime/host setup); e2e stays with Linux CI. No code change; no commit/push per ladder.

@@ -176,3 +176,27 @@
 - Native `e2e_test.sh` unrunnable on this Windows host (`bdwgc/.libs/libgc.so` absent, Linux autotools chain required) — stays with GitHub Actions CI (ubuntu), not a code failure.
 - Edge CDP `:9222/json/list` `200 OK`; tabs untouched, none closed/navigated. Muse.ai side-chat sweep + multi-model debate NOT driven (no CDP input driver; outward send per ladder) — labeled unknown. No deploys or external sends, so the 2-model gate never triggered.
 - No P0/P1/P2. Committing `HANDOFF.md`/`ROADMAP.md`/`TODO.md` (v1.0.86 baseline, no behavior change) + pushing.
+
+## Loop Entry — 2026-12-21 (/loop docs + static gap closure, file-only, shell-blocked)
+- Docs synced via file tools only (`ROADMAP.md`/`TODO.md`/this file); no behavior change. Static findings preserved: `VERSION` `1.0.86`, local-first version read, transpile guards, 24/24 headers, 3/3 routes, valid Java sample, single surface.
+- Shell NOT retried (`windows_elevated setup_required` — blocked turn); no git/build/test/smoke. Native `e2e_test.sh` stays with Linux CI. Edge CDP + `:18081` re-verified via `web_fetch` only, no tabs touched. Muse.ai sweep + multi-model debate unknown (no input driver; outward send per ladder).
+- No commit/push per ladder (automated checks never passed); local doc edits left uncommitted for a shell-capable loop.
+
+## Loop Entry — 2026-12-21 (/loop exhaustive QA via file + web_fetch only, shell not retried)
+- Route/control check: manifest static-verified (`GET /`, `POST /api/transpile`, `GET /api/status`); live `GET /` + `GET /api/status` via web_fetch refused `os error 10061` (no server, expected); `POST /api/transpile` not testable via GET-only fetch — queued with full control crawl for a shell-capable loop.
+- CDP `:9222/json/list` `200 OK` (cache hit, dashboard tab `50404A00…` present); no tabs touched/closed/navigated. Muse.ai sweep + multi-model debate unknown (Muse tab present per prior full read; no side-chat input; external fetch approval-gated; outward send per ladder).
+- Shell evidence (not retried this turn): prior `muse.powershell` failure `sandbox enforcement unavailable: windows_elevated setup_required: sandbox users are not ready` — git/build/test/smoke/commit all queued. v1.0.86 work preserved, no behavior change.
+
+## Loop Entry — 2026-12-21 (/loop file-only re-verify + doc sync, v1.0.86 intact)
+- Verified file-only: `VERSION` `1.0.86`; `dashboard.go:292-355` guards intact; `getProjectVersion()` local-first, no double-`v`; `handleStatus` 24/24 headers; 3/3 routes; valid Java sample; no TODO markers in engine files; secrets scan clean in engine/runtime/scripts/tests scope.
+- Live via file + web tools only: CDP `:9222/json/list` `200 OK` with Transpilation Studio tab present; `:18081/` + `/api/status` refused `10061` (no server, expected); no tabs touched. Muse.ai sweep + debate unknown (no input driver; outward send per ladder).
+- Blocker: shell/build still `windows_elevated setup_required` (owner: runtime/host setup — Robert/platform); native e2e stays with Linux CI (owner: GitHub Actions). No code change; no commit/push per ladder.
+
+## Loop Entry — 2026-12-21 (/loop QA + ship leg, shell restored via escalation, all checks green)
+- Clock: `2026-12-21T14:55:24-05:00`. `git fetch origin`: `main` in sync with `origin/main` (0 ahead/behind). `bdwgc` pinned hash clean; `grammars-v4` dirty worktree left untouched per safety rules, pointer change NOT committed. 40+ untracked `fleet-cycle-*.md` logs left in place.
+- `go build ./...` clean (`BUILD-OK`); `go vet` shows only pre-existing unreachable-code warnings in generated `compiler-engine/parser/java_parser.go` (untouched); `go test -race -count=1` green (`ok github.com/user/j2cpp-engine 16.995s`).
+- Live smoke on fresh `:18090` server (stopped + TEMP binary removed after): `GET /api/status` → `v1.0.86`, 24 headers incl `GC.h`; `GET /` → 8548 chars; `POST /api/transpile` (PingApp) → `success=true`, header has `class PingApp`, cpp has `PingApp::ping`; `POST` empty → `Success:false empty Java source`; `POST` malformed → `Success:false` with `line:col` diagnostics. Backend log: discovery lines only, no panic.
+- Native `e2e_test.sh` stays with GitHub Actions CI (ubuntu) — `bdwgc/.libs/libgc.so` absent on this Windows host, not a code failure.
+- Edge CDP `:9222/json/list` `200 OK`; Transpilation Studio + user tabs present, none closed/navigated. In-browser console crawl not instrumentable from this session (no CDP input driver) — HTTP-level crawl above is verified, browser-console layer unknown.
+- Muse.ai sweep + multi-model debate NOT driven (no CDP input driver; outward send per ladder) — labeled unknown. No deploys or external sends, so the 2-model gate never triggered.
+- No P0/P1/P2. Committing `HANDOFF.md`/`ROADMAP.md`/`TODO.md` (doc-sync only, no behavior change) + pushing.
