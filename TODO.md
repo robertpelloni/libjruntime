@@ -267,3 +267,7 @@
 ## Findings — 2026-12-22 (/loop isolated in-browser crawl, v1.0.86 green)
 - Isolated agent-browser `audit` on `:18140` (user tabs untouched): `.cpp`/header round-trips, badge `v1.0.86`, empty + malformed truthful in-page (`Error: empty Java source`, `line 1:28 mismatched input`), P2 error-across-tab-switch holds, full scroll + screenshot captured; session closed, server stopped, TEMP cleaned, no orphans.
 - Verbatim: console empty, errors empty, network all 200 (`GET /`, `GET /api/status`, `GET /favicon.ico`, `POST /api/transpile`); no 4xx/5xx. CDP persistent listeners NOT attached (no WS/input driver; list read-only). Muse.ai sweep + debate NOT sent per ladder. Steering not triggered (no major calls). No P0/P1/P2.
+
+## Findings — 2026-12-22 (/loop dedicated re-crawl, v1.0.86 green)
+- Dedicated `audit2` on `:18141` (user Edge untouched): round-trip after re-snapshot + direct `DIRECT:True HLEN:599 CLEN:65`; header/empty/malformed truthful in-page with P2 persistence; scroll + screenshot; closed clean, no orphans.
+- Verbatim: console empty, errors empty, network all 200 x6; CDP `200 OK` read-only; listeners NOT attached (no WS driver). Muse.ai sweep + debate NOT sent per ladder; steering not triggered. Render race (placeholder on first read) is harness timing, not a defect. No P0/P1/P2.

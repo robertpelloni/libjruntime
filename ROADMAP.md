@@ -252,3 +252,7 @@
 ## Loop Entry — 2026-12-22 (/loop isolated in-browser crawl, v1.0.86 green)
 - Isolated agent-browser `audit` on `:18140` (user tabs untouched): both output tabs round-trip, badge `v1.0.86`, empty + malformed truthful in-page, P2 holds across tab switch, full scroll + screenshot; session closed, server stopped, TEMP cleaned, no orphans.
 - Verbatim: console empty, errors empty, network all 200; no 4xx/5xx. CDP listeners NOT attached (no WS/input driver). Muse.ai sweep + debate NOT sent per ladder; steering not triggered (no major calls). No P0/P1/P2.
+
+## Loop Entry — 2026-12-22 (/loop dedicated re-crawl, v1.0.86 green)
+- Dedicated `audit2` on `:18141` (user Edge untouched): round-trip, header/empty/malformed truthful in-page, P2 holds, scroll + screenshot; closed clean, no orphans.
+- Verbatim: console/errors empty, network all 200; CDP `200 OK` read-only, listeners NOT attached. Muse.ai sweep + debate NOT sent per ladder; steering not triggered. No P0/P1/P2.
