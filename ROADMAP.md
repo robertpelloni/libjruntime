@@ -167,3 +167,13 @@
 - Parity-first UI audit (static, `dashboard.go:1-290`): one surface, no Advanced/hidden mode; `Transpile Code` action-led button; `switchTab` Header/Implementation tabs; tooltips on both panels; `{{.Version}}` badge via `/api/status`; status-bar states wired; no disabled controls, no dead jargon buttons.
 - Live (web_fetch only, no tabs touched): CDP `:9222/json/list` `200 OK` (cache hit); Muse tab `Chat — Bobbi` (`https://muse.ai/`) present, untouched; no Transpilation Studio tab in list; `:18081/api/status` refused `10061` (no server, expected). Side-chat debate + external sweep unknown (no input driver; outward send per ladder).
 - Blocker: shell `windows_elevated setup_required` (no git/build/test/smoke/commit retry); e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Loop Entry — 2026-12-22 (/loop 29m, file-only re-verify, v1.0.86 intact)
+- Static: `VERSION` `1.0.86`; guards intact; 24/24 headers; 36 `Visit*`; 3/3 routes; secrets/TODO clean in engine core.
+- Live: CDP `:9222` `200 OK`, Muse tab present untouched; no dashboard server (expected). Muse.ai sweep + debate unknown.
+- Blocker: shell `windows_elevated setup_required`; e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Loop Entry — 2026-12-22 (/loop 29m, shell-verified, v1.0.86 green)
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green.
+- Live smoke `:18081`: `v1.0.86`, 24/24 headers, `GET /` 200, valid/empty/syntax transpile paths verified; stopped, TEMP cleaned, no orphans.
+- Static: 24 headers disk, 36 `Visit*`, 3/3 routes, valid Java sample, markers/secrets clean. CDP `:9222` denied headless (unknown); Muse.ai sweep + debate unknown. No code change; no P0/P1/P2. Docs-only commit.

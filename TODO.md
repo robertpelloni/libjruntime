@@ -168,3 +168,13 @@
 - Gap extraction (static): VISION lowerings present; ~36 `Visit*` entry points; 24/24 headers; 3/3 routes; no new P0/P1/P2 filed.
 - Parity-first UI audit (static): one surface, no hidden Advanced mode; action-led labels, tooltips + status-bar wired; no dead/disabled controls.
 - CDP `:9222/json/list` `200 OK` (cache hit); Muse tab `Chat — Bobbi` present untouched; no Transpilation Studio tab in list; `:18081` refused `10061` (no server, expected). Side-chat debate + external sweep unknown (no input driver; outward send per ladder). No commit/push per ladder.
+
+## Findings — 2026-12-22 (/loop 29m, file-only re-verify, v1.0.86 intact)
+- Static verified: `VERSION` `1.0.86`; guards intact; 24/24 headers (direct reads); 36 `Visit*`; 3/3 routes; secrets + TODO clean.
+- Live: CDP `:9222` `200 OK`, Muse tab untouched; no dashboard server (expected). Muse.ai sweep + debate unknown.
+- No code change; no commit/push per ladder (checks never passed).
+
+## Findings — 2026-12-22 (/loop 29m, shell-verified, v1.0.86 green)
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1 ./...` green (`ok`).
+- Live smoke `:18081`: `v1.0.86`, 24/24 `runtime_headers`, `GET /` 200, valid PingApp round-trip, empty + syntax rejections with diagnostics; stopped, TEMP cleaned, no orphans.
+- Static: 24 headers disk, 36 `Visit*`, 3/3 routes, valid Java sample, markers/secrets clean. CDP `:9222` denied headless (unknown, untouched); Muse.ai sweep + debate unknown (nothing sent). No P0/P1/P2. Docs-only commit.
