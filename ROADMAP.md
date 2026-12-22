@@ -248,3 +248,7 @@
 - `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 25.515s`); e2e stays with Linux CI.
 - Smoke `:18131/:18132` green: `v1.0.86`, 24/24 headers, index + SPA fallback `8930` chars, valid/empty/malformed, 405/400 matrix; stopped, TEMP cleaned, no orphans.
 - CDP `:9222` `200 OK` read-only, tabs untouched; Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2. Docs-only commit.
+
+## Loop Entry — 2026-12-22 (/loop isolated in-browser crawl, v1.0.86 green)
+- Isolated agent-browser `audit` on `:18140` (user tabs untouched): both output tabs round-trip, badge `v1.0.86`, empty + malformed truthful in-page, P2 holds across tab switch, full scroll + screenshot; session closed, server stopped, TEMP cleaned, no orphans.
+- Verbatim: console empty, errors empty, network all 200; no 4xx/5xx. CDP listeners NOT attached (no WS/input driver). Muse.ai sweep + debate NOT sent per ladder; steering not triggered (no major calls). No P0/P1/P2.

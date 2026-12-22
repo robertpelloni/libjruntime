@@ -263,3 +263,7 @@
 - `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 25.515s`).
 - Smoke `:18131/:18132` green: `v1.0.86`, 24/24 headers, index + SPA fallback `8930` chars, valid/empty/malformed with `line:col`, 405/400 matrix; client `Invoke-WebRequest` NullRef on `GET /` only (server clean via `Invoke-RestMethod`); stopped, TEMP cleaned, no orphans.
 - CDP `:9222` `200 OK` read-only, tabs untouched; Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2. Docs-only commit.
+
+## Findings — 2026-12-22 (/loop isolated in-browser crawl, v1.0.86 green)
+- Isolated agent-browser `audit` on `:18140` (user tabs untouched): `.cpp`/header round-trips, badge `v1.0.86`, empty + malformed truthful in-page (`Error: empty Java source`, `line 1:28 mismatched input`), P2 error-across-tab-switch holds, full scroll + screenshot captured; session closed, server stopped, TEMP cleaned, no orphans.
+- Verbatim: console empty, errors empty, network all 200 (`GET /`, `GET /api/status`, `GET /favicon.ico`, `POST /api/transpile`); no 4xx/5xx. CDP persistent listeners NOT attached (no WS/input driver; list read-only). Muse.ai sweep + debate NOT sent per ladder. Steering not triggered (no major calls). No P0/P1/P2.
