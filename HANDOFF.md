@@ -234,3 +234,16 @@
 - Note: `get text @e4` twice returned the placeholder while the following snapshot showed live content — probe-timing artifact of the tool, not a page defect.
 - Muse.ai side-chat sweep + multi-model debate NOT driven (no CDP input driver for the user Edge tabs; posting is an outward send per ladder) — labeled unknown. No deploys or external sends, so the 2-model consensus gate never triggered.
 - No P0/P1/P2. Committing this entry + pushing (docs-only, no behavior change).
+
+## Loop Entry — 2026-12-21 (/loop 29m, file-only + CDP GET, v1.0.86 intact, shell-blocked)
+- Static verified file-only: `VERSION` `1.0.86`; `getProjectVersion()` local-first, no double-`v`; transpile guards intact; 24/24 headers; 3/3 routes; valid Java sample; no secrets or TODO markers in engine/runtime/scripts scope.
+- Live via web_fetch only: CDP `:9222/json/list` `200 OK`; Transpilation Studio tab `50404A00…` + Muse tab `74D3612A…` present, untouched, none closed/navigated; `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (no input driver; outward send per ladder).
+- Blocker: `muse.powershell` `windows_elevated setup_required` (no git/build/test/smoke/commit retry); e2e stays with Linux CI. No code change; no commit/push per ladder. Docs `ROADMAP.md`/`TODO.md`/this file synced file-only, left uncommitted.
+
+## Loop Entry — 2026-12-22 (/loop exhaustive QA, v1.0.86 green)
+- Shell restored via escalated approval; `git fetch origin` clean (`main` in sync with `origin/main`); `grammars-v4` pointer still drifted (`+559dfe0` vs pinned) — left untouched, NOT committed.
+- `go build ./...` clean; `go vet` flags only pre-existing unreachable-code warnings in generated `parser/java_parser.go`; `go test -race -count=1 ./...` green (`GOTEST_EXIT:0`). (One earlier run was cut off by my own 80-line output truncation — exit 1 was the truncation artifact, not a test failure; clean rerun is the verdict of record.)
+- Live smoke on `:18081` (fresh binary, stopped by PID after): `GET /api/status` → `v1.0.86`, 24/24 headers incl `GC.h`; `GET /` → 200, brand present; `POST /api/transpile` valid round-trip (`PingApp`); empty + syntax-error inputs rejected with `Success:false` + line:col diagnostics. No orphans, TEMP cleaned, port down after.
+- Edge crawl in isolated agent-browser sessions (user Edge tabs untouched): default `ExampleApp` sample transpiled in-page (cpp + header tabs both correct); empty source → `Error: empty Java source`; malformed → `Error: java syntax error(s): line 1:39 …`; `console`/`errors` empty throughout; network all HTTP 200, no 4xx/5xx. Screenshot captured to agent-browser tmp.
+- Muse.ai sweep + multi-model debate NOT driven: external open of `muse.ai` is approval-gated in this headless run (denied, nothing sent). No deploys or external sends, so the 2-model consensus gate never triggered — labeled unknown.
+- No code change; no P0/P1/P2. Committing this entry + `TODO.md`/`ROADMAP.md` entries and pushing (docs-only).

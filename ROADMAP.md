@@ -133,3 +133,19 @@
 - Static hold (file-only, no behavior change): `VERSION` `1.0.86`; local-first version read; transpile guards; 24/24 headers; 3/3 routes; valid Java sample; single surface.
 - Live (web tools only): CDP `:9222` `200 OK`, dashboard tab present untouched; `:18081` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (no input driver; outward send per ladder).
 - Blocker: shell `windows_elevated setup_required` (owner: runtime/host setup); e2e stays with Linux CI. No commit/push per ladder.
+
+## Loop Entry — 2026-12-21 (/loop 29m, file-only + CDP GET, v1.0.86 intact)
+- Static verified: `VERSION` `1.0.86`; `getProjectVersion()` local-first, no double-`v`; transpile guards intact; 24/24 headers; 3/3 routes; valid Java sample; no secrets or TODO markers in engine/runtime/scripts scope.
+- Live (web_fetch only, no tabs touched): CDP `:9222/json/list` `200 OK`; Transpilation Studio tab `50404A00…` (`http://127.0.0.1:18081/`) present; Muse tab `74D3612A…` (`https://muse.ai/`) present; `:18081/api/status` refused `10061` (no server, expected). Side-chat debate + external sweep unknown (no input driver; outward send per ladder).
+- Blocker: shell `windows_elevated setup_required` (no git/build/test/smoke/commit retry); e2e stays with Linux CI. No commit/push per ladder.
+
+## Loop Entry — 2026-12-22 (/loop 29m, file-only + CDP list, v1.0.86 intact)
+- Static verified: `VERSION` `1.0.86`; collector guards intact; 24/24 headers; 3/3 routes; valid Java sample; no secrets or TODO markers in engine core files.
+- Live (web_fetch only, no tabs touched): CDP `:9222/json/list` `200 OK`; Transpilation Studio tab `50404A00…` present; no Muse.ai tab in current list; `:18081` probe approval-gated in headless run. Side-chat debate + external sweep unknown.
+- No code change; no commit/push per ladder.
+
+## Loop Entry — 2026-12-22 (/loop exhaustive QA, v1.0.86 green)
+- `go build` clean, `go vet` pre-existing generated-parser warnings only, `go test -race -count=1` green (exit 0).
+- Live smoke `:18081`: `v1.0.86`, 24/24 headers, `GET /` 200, valid/empty/syntax transpile paths verified; server stopped, no orphans, TEMP cleaned.
+- Isolated Edge crawl (user tabs untouched): tabs round-trip, in-page rejections truthful, console/errors empty, network all 200.
+- Muse.ai sweep + debate unknown (external open denied headless; nothing sent). No code change; no P0/P1/P2. Docs-only commit.

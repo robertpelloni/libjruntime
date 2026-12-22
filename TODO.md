@@ -141,3 +141,19 @@
 - v1.0.86 guards hold (file-only): local-first `VERSION`, transpile empty/syntax/empty-output guards, 24/24 headers, 3/3 routes, valid Java sample; no secrets or TODO markers in engine/runtime/scripts/tests scope.
 - Edge CDP `:9222` `200 OK` (dashboard tab present, untouched); `:18081` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (no input driver; outward send per ladder).
 - Blocker: shell `windows_elevated setup_required` (owner: runtime/host setup); e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Findings — 2026-12-21 (/loop 29m, file-only + CDP GET, v1.0.86 intact)
+- Static verified: `VERSION` `1.0.86`; guards intact; 24/24 headers; 3/3 routes; valid Java sample; secrets scan clean; TODO hits only in generated `parser/` files.
+- Live: CDP `:9222/json/list` `200 OK`; dashboard tab `50404A00…` + Muse tab `74D3612A…` present, untouched; `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + debate unknown.
+- No code change; no commit/push per ladder (checks never passed).
+
+## Findings — 2026-12-22 (/loop 29m, file-only + CDP list, v1.0.86 intact)
+- Static verified: `VERSION` `1.0.86`; collector guards intact (`errors.go`, `dashboard.go:304-355`, `main.go:64-77`); 24/24 `RuntimeHeaders`; 3/3 routes; valid Java sample; no secrets in engine/runtime/scripts/tests; no TODO markers in `main.go`/`visitor.go`/`dashboard.go`/`errors.go`.
+- Live: CDP `:9222/json/list` `200 OK`; Transpilation Studio tab `50404A00…` present, untouched; no Muse.ai tab in current list (prior `74D3612A…` absent); `:18081` probe approval-gated in headless run, not retried. Muse.ai sweep + debate unknown (no input driver).
+- No code change; no commit/push per ladder (checks never passed).
+
+## Findings — 2026-12-22 (/loop exhaustive QA, v1.0.86 green)
+- `go build ./...` clean; `go vet` only pre-existing generated-parser warnings; `go test -race -count=1 ./...` green (`GOTEST_EXIT:0`).
+- Live smoke `:18081`: `v1.0.86`, 24/24 headers, `GET /` 200 brand ok, valid transpile round-trip, empty/syntax rejections with diagnostics; server stopped, no orphans, TEMP cleaned.
+- Edge crawl (isolated audit browser, user tabs untouched): Header/Implementation tabs round-trip, in-page empty + syntax rejections, `console`/`errors` empty, network all 200, no 4xx/5xx.
+- Muse.ai sweep + debate unknown (external open denied headless; nothing sent, 2-model gate not triggered). No code change; no P0/P1/P2.
