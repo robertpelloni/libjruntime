@@ -181,3 +181,11 @@
 ## Loop Entry — 2026-12-22 (/loop 29m, in-browser crawl, v1.0.86 green)
 - agent-browser crawl of isolated `:18082` (own profile): default sample round-trips both tabs, badge `v1.0.86`, status states wired; empty + malformed inputs rejected truthfully in-page; screenshot verified single surface, no dead controls.
 - CDP `:9222` listener crawl blocked (loopback denied headless); Muse.ai sweep + multi-model debate blocked (external nav denied; outward send needs 2-model gate + user ask). One P2 cosmetic note (tab switch wipes error line). No code change. Docs-only commit.
+
+## Loop Entry — 2026-12-22 (/loop shell-restored, full QA green, v1.0.86 intact)
+|- Shell restored via escalated approval after `windows_elevated setup_required`. `git fetch origin`: `main` in sync with `origin/main`; remote/local feature/jules branches carry zero commits beyond `main` — nothing stranded. `bdwgc` pinned hash clean; `grammars-v4` worktree left untouched per safety rules (pointer change NOT committed). 40+ untracked `fleet-cycle-*.md` logs left in place.
+|- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green. Native `e2e_test.sh` stays with Linux CI (`bdwgc/.libs` absent on Windows).
+|- Live smoke isolated `:18095`: `v1.0.86`, 24/24 headers, `GET /` 8548 chars, valid PingApp round-trip, empty + syntax rejections with `line:col`; stopped, TEMP cleaned, no orphans.
+|- Isolated agent-browser crawl `:18096` (own profile, user Edge tabs untouched): ExampleApp `.cpp` round-trip, PingApp header tab (`class PingApp`, `virtual int32_t ping()`), badge `v1.0.86`, empty + malformed rejections truthful in-page; screenshots captured; session closed.
+|- Coverage live: `GET /` 200, `/api/status` 200, `POST` valid/empty/malformed verified (HTTP + in-page), invalid JSON 400, `GET /api/transpile` 405, unknown path 200 SPA fallback (by design). Browser-console layer has no instrumentation in this session; server logs clean, no panic.
+|- Muse.ai sweep + multi-model debate unknown (no CDP input driver; outward send per ladder — nothing sent). No P0/P1/P2. P2 cosmetic (tab switch overwrites in-page error line) carried, fix deferred for lack of JS test harness. Docs-only commit.

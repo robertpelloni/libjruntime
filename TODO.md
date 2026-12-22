@@ -182,3 +182,10 @@
 ## Findings — 2026-12-22 (/loop 29m, in-browser crawl, v1.0.86 green)
 - Isolated `:18082` crawled in agent-browser Chromium (user tabs untouched): both output tabs round-trip, badge `v1.0.86`, empty + syntax errors truthful in-page, screenshot verified.
 - CDP `:9222` listener crawl blocked (denied headless); Muse.ai sweep + debate blocked (external nav denied; outward-send gate). One P2 cosmetic note (tab switch wipes error line); no code change. Docs-only commit.
+
+## Findings — 2026-12-22 (/loop shell-restored, full QA green, v1.0.86 intact)
+|- Shell restored via escalated approval; `git fetch origin` clean, `main` in sync with `origin/main`; no stranded branch work; `bdwgc` pinned clean; `grammars-v4` untouched per safety rules.
+|- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`4.758s`); e2e stays with Linux CI.
+|- Live smoke `:18095` green (version, 24 headers, index, valid/empty/malformed paths; stopped, no orphans, TEMP cleaned). Isolated agent-browser crawl `:18096` green (both tabs round-trip, badge, status states, truthful in-page rejections; screenshots; session closed; user tabs untouched).
+|- Route matrix live: `GET /` 200, `/api/status` 200, valid/empty/malformed (HTTP + in-page), bad JSON 400, `GET /api/transpile` 405, unknown path SPA 200 by design. Browser-console layer uninstrumented; server logs clean.
+|- Muse.ai sweep + debate unknown (nothing sent per ladder). No P0/P1/P2. P2 cosmetic carried (tab switch overwrites in-page error line; deferred — no JS test harness). Docs-only commit.

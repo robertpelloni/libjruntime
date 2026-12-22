@@ -293,3 +293,12 @@
 - Edge CDP `:9222` listener crawl (Runtime/Log/Network/Page): blocked — loopback probe denied twice in headless run (needs permission rule or interactive session). No listener attached; behavior-only observation, every control responded as specified with no silent failures.
 - Muse.ai internal-browser sweep + Gemini/ChatGPT debate: blocked — external navigation denied headless (needs approval); driving side-chat would be an outward send needing the 2-model gate plus user ask. Nothing sent. Server stopped, TEMP cleaned, no orphans.
 - No code change; no P0/P1 (one P2 cosmetic note). Committing docs-only (3 files, `grammars-v4` excluded).
+
+## Loop Entry — 2026-12-22 (/loop shell-restored, full QA green, v1.0.86 intact)
+- Shell restored via escalated approval after `windows_elevated setup_required`. `git fetch origin`: `main` in sync with `origin/main`; feature/jules branches carry zero commits beyond `main`; `bdwgc` pinned clean; `grammars-v4` untouched per safety rules (pointer change NOT committed); fleet-cycle untracked logs left in place.
+- `go build ./...` clean (module root `compiler-engine`); `go vet` pre-existing generated-parser `unreachable code` warnings only; `go test -race -count=1` green (`ok 4.758s`); native `e2e_test.sh` stays with Linux CI (`bdwgc/.libs` absent on Windows).
+- Live smoke isolated `:18095` (stopped, no orphans, TEMP cleaned): `v1.0.86`, 24/24 headers, `GET /` 8548 chars brand ok, PingApp valid round-trip, empty + syntax rejections with `line:col`.
+- Isolated agent-browser crawl `:18096` (own Chromium, user Edge tabs untouched): ExampleApp `.cpp` round-trip, PingApp header tab (`class PingApp`, `virtual int32_t ping()`), badge `v1.0.86`, empty + malformed rejections truthful in-page with status states; 2 screenshots; session closed.
+- Route matrix live: `GET /` 200, `/api/status` 200, valid/empty/malformed (HTTP + in-page), bad JSON 400, `GET /api/transpile` 405, unknown path 200 SPA fallback by design. Browser-console layer uninstrumented (no console command surfaced); server logs clean, no panic.
+- Muse.ai sweep + multi-model debate unknown (no CDP input driver; outward send per ladder — nothing sent). No P0/P1/P2; P2 cosmetic (tab switch overwrites in-page error line) carried, fix deferred for lack of JS test harness.
+- Committing docs-only (3 files, `grammars-v4` excluded).
