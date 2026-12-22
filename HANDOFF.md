@@ -314,6 +314,16 @@
 - Fixed carried P2 in `compiler-engine/dashboard.go` JS only (Go guards untouched): `latestResult` carries `error`, success clears it, transpile/network failures store it, `renderTab()` re-renders the stored error across tab switches. Single surface unchanged; routes/headers/version logic unchanged.
 - Static re-verified: 3/3 routes (`dashboard.go:420,430,431`); 24/24 `RuntimeHeaders` (`dashboard.go:399-404` vs 24 on-disk headers); v1.0.86 guards intact; no secrets or TODO markers in engine core.
 - Blockers: shell unavailable (git/build/test/smoke/commit queued, not retried); e2e stays with Linux CI. No commit/push per ladder (checks never passed).
+
+## Loop Entry — 2026-12-22 (/loop dual-agent QA legs, shell-restored, P2 verified in-browser)
+- Shell restored via escalated approval; prior file-only P2 fix + doc entries preserved. `git fetch origin` clean; `bdwgc` pinned clean; `grammars-v4` dirty worktree left untouched per safety (pointer NOT committed); fleet-cycle logs left in place.
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 4.719s`).
+- Isolated HTTP smoke `:18097` (stopped, TEMP cleaned, no orphans): `v1.0.86`, 24/24 headers, `GET /` 200 brand ok, valid PingApp round-trip, empty + syntax rejections with `line:col`, bad JSON 400, `GET /api/transpile` 405, unknown path 200 SPA fallback.
+- Isolated agent-browser crawl `:18098` (own Chromium, user Edge tabs untouched): ExampleApp `.cpp` round-trip (`java_new`, `JAVA_NULL_CHECK`, `Function`), PingApp header (`class PingApp`, `virtual int32_t ping()`) + `.cpp` (`PingApp::ping`) round-trips, badge `v1.0.86`, empty + syntax rejections truthful in-page with `line:col`, screenshots captured; session closed.
+- P2 fix verified in-browser: `Error: empty Java source` persists across Implementation/Header tab switches (was: overwritten by stale tab); success clears stored error. No new P0/P1/P2.
+- Edge CDP `:9222`: `200 OK`, 31 tabs before, dedicated `about:blank` audit tab created + closed via `/json/new` + `/json/close`, existing tabs (Muse, Transpilation Studio) untouched; `/json/navigate` 404 on this build so audit tab never navigated. Runtime/Log/Network/Page WS listener attach not instrumented from this session (no WS driver); HTTP-level crawl above is verified, browser-console layer unknown.
+- Muse.ai sweep + multi-model debate NOT sent (outward send per ladder: needs Robert + unanimous 2-provider gate). No deploys or external sends. e2e stays with Linux CI (`bdwgc/.libs` absent on Windows).
+- Pushed as `d16a027` (4 files: `HANDOFF.md`, `ROADMAP.md`, `TODO.md`, `compiler-engine/dashboard.go`); `grammars-v4` pointer excluded.
 - Route matrix live: `GET /` 200, `/api/status` 200, valid/empty/malformed (HTTP + in-page), bad JSON 400, `GET /api/transpile` 405, unknown path 200 SPA fallback by design. Browser-console layer uninstrumented (no console command surfaced); server logs clean, no panic.
 - Muse.ai sweep + multi-model debate unknown (no CDP input driver; outward send per ladder — nothing sent). No P0/P1/P2; P2 cosmetic (tab switch overwrites in-page error line) carried, fix deferred for lack of JS test harness.
 - Committing docs-only (3 files, `grammars-v4` excluded).
