@@ -418,3 +418,9 @@
 - `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 32.644s`); e2e stays with Linux CI.
 - Smoke `:18201` green: `v1.0.86`, 24/24 headers, index `8930` chars, valid PingApp `True HLEN:599`, empty `False`, malformed `False line 1:28`; stopped, TEMP cleaned, no orphans.
 - Route manifest file-verified: `GET /`, `POST /api/transpile`, `GET /api/status`; CDP `:9222` `200 OK` read-only, no project tabs, untouched; Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2. Committing + pushing docs-only (3 files).
+
+## Loop Entry — 2026-12-22 (/loop Section-4 exhaustive audit, v1.0.86 green)
+- Manifest from `dashboard.go` source + live: `GET /` 200 (`8930`, SPA fallback), `POST /api/transpile` 200, `GET /api/status` 200 (`v1.0.86`, 24/24); no sitemap/robots/manifest; surface controls all mapped with no dead ends.
+- Isolated audit tab `BEC54F4…` opened on `:18211/` via CDP `/json/new`, closed via `/json/close`; user tabs untouched throughout.
+- `[QA-AUDIT-TEST]` valid `True` (`QaAuditTest`, `HLEN:601 CLEN:77`), empty `False`, malformed `False line 1:28`; `GET /api/transpile` 405, bad JSON 400, unknown path SPA `8930`, favicon 200; no backend panic/error; test records cleaned (transpile-only).
+- NOT attached: persistent Runtime/Log/Network/Page WS listeners (no WS driver in this session); browser-console layer unverified, HTTP-level verified. Muse.ai sweep unsent per ladder. No P0/P1/P2. Committing + pushing docs-only (3 files).

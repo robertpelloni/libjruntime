@@ -293,3 +293,9 @@
 - `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 32.644s`); e2e stays with Linux CI.
 - Smoke `:18201` green: `v1.0.86`, 24/24 headers, index `8930` chars, valid `True HLEN:599`, empty `False`, malformed `False line 1:28`; stopped, TEMP cleaned, no orphans.
 - CDP `:9222` `200 OK` read-only, no project tabs, untouched; Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2. Docs-only commit.
+
+## Findings — 2026-12-22 (/loop Section-4 exhaustive audit, v1.0.86 green)
+- 3/3 routes verified live (`/`, `/api/transpile`, `/api/status`); no sitemap/robots/manifest; single surface, all controls mapped (button, tabs, tooltips, badge, status bar), no dead controls.
+- Isolated audit tab opened/closed via CDP, user tabs untouched; `[QA-AUDIT-TEST]` payloads left nothing behind (transpile-only, server temp dirs auto-removed).
+- Matrix: valid `True`, empty/malformed truthful `False`, 405/400/SPA-fallback/favicons green; no backend exceptions.
+- NOT done: persistent WS listeners (no driver); browser-console unverified; Muse.ai sweep unsent per ladder. No P0/P1/P2.

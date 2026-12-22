@@ -277,3 +277,9 @@
 - `go build ./...` clean; `go vet` pre-existing generated-parser `unreachable code` warnings only; `go test -race -count=1` green (`ok 32.644s`); e2e stays with Linux CI.
 - Smoke `:18201` green: `v1.0.86`, 24/24 headers, index `8930` chars, valid PingApp `True HLEN:599`, empty `False empty Java source`, malformed `False line 1:28 mismatched input`; stopped, TEMP cleaned, no orphans.
 - Route manifest file-verified: `GET /`, `POST /api/transpile`, `GET /api/status`; CDP `:9222` `200 OK` read-only, no project tabs present, untouched; Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2.
+
+## Loop Entry — 2026-12-22 (/loop Section-4 exhaustive audit, v1.0.86 green)
+- Manifest from source: 3/3 routes (`GET /` SPA fallback, `POST /api/transpile`, `GET /api/status`); no sitemap/robots/manifest (dev-tool SPA, not a defect); surface = header (brand + version badge + `Transpile Code`), Java/C++ panels, Header/Implementation tabs, 2 tooltips, footer status bar; no modals/sidebars/settings.
+- Isolated CDP audit tab (`BEC54F4…`, `:18211/`) opened in user Edge via `/json/new` and closed via `/json/close` after; all other user tabs untouched.
+- Matrix green on `:18211`: `GET /` 200 (`8930`), `/api/status` 200 (`v1.0.86`, 24/24), `[QA-AUDIT-TEST]` valid `True HLEN:601`, empty `False`, malformed `False line 1:28`, `GET /api/transpile` 405, bad JSON 400, unknown path SPA `8930`, favicon 200; server stopped, TEMP cleaned, no orphans.
+- Limitation: no WS driver in this session, so persistent Runtime/Log/Network/Page listeners were NOT attached; browser-console layer unverified, HTTP-level verified. Muse.ai sweep unsent per ladder. No P0/P1/P2.
