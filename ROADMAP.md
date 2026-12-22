@@ -207,3 +207,13 @@
 
 ## Loop Entry — 2026-12-22 (/loop shell-restored full QA green, v1.0.86 intact)
 - Build/test/smoke/crawl green (see HANDOFF): `go test -race` `ok 40.368s`; `:18101` smoke + `:18102` isolated crawl verified; e2e with Linux CI; Muse.ai sweep unsent per ladder. No P0/P1/P2; no code change.
+
+## Loop Entry — 2026-12-22 (/loop file-only + CDP crawl, v1.0.86 intact, shell-blocked)
+- Verified (file + web_fetch, no shell): `VERSION` `1.0.86`; collector + local-first version guards intact; 24/24 headers vs 24 `pragma once` files; 35 `Visit*`; 3/3 routes, no sitemap/robots (dev-tool SPA, not a defect); P2 tab-error fix present.
+- Live: CDP `:9222/json/list` `200 OK` (Muse `C77D49B4` + Studio `330C83F5` present, untouched); `:18081/` + `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (nothing sent per ladder).
+- Reported: e2e stays with Linux CI. Unknown: git/build/test/smoke (shell blocked). No code change; no commit/push per ladder.
+
+## Loop Entry — 2026-12-22 (/loop continuation, file-only + CDP list, v1.0.86 intact, shell-blocked)
+- Verified (file + web_fetch, no shell): `VERSION` `1.0.86`; collector + local-first version guards intact; 24/24 headers; 36 `Visit*`; 3/3 routes; valid Java sample; P2 fix present; secrets clean.
+- Live: CDP `:9222/json/list` `200 OK` (Muse `C77D49B4` + Studio `330C83F5` present, untouched); `:18081/api/status` probe approval-gated headless, not retried. Muse.ai sweep + debate unknown (nothing sent per ladder).
+- Blocked: git/submodule sync, `go build/vet/test`, smoke, Edge crawl, commit/push — all held by `muse.powershell` `windows_elevated setup_required` (not retried); unblock via interactive escalated shell approval, then re-run. Reported: e2e stays with Linux CI. No code change; no commit/push per ladder.
