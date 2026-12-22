@@ -221,3 +221,13 @@
 ## Loop Entry — 2026-12-22 (/loop Section 4 attempt, shell-restored partial, live-server denied headless)
 - Verified: fetch clean + `main` sync; `bdwgc` pinned; `grammars-v4` drift excluded; `go build` clean, `go vet` pre-existing warnings only, `go test -race` green (`ok 5.882s`); `308aa82` pushed.
 - Live-server leg denied headless (`:18103`/`:18104` starts refused, nothing started, TEMP cleaned); CDP list `200 OK` earlier; Muse.ai sweep unsent per ladder. Reported: e2e stays with Linux CI. No code change.
+
+## Loop Entry — 2026-12-22 (/loop gap-audit close-out, file-only, v1.0.86 intact)
+- Gap audit verified (file-only, no behavior change): 36 `Visit*` in `visitor.go:204-1575`; 24/24 `RuntimeHeaders` vs 24 `pragma once` headers on disk; 3/3 routes (`/`, `/api/transpile`, `/api/status`); P2 `latestResult.error` fix present; valid Java sample; no TODO markers or secrets in engine core.
+- Live (web_fetch only, no tabs touched): CDP `:9222/json/list` `200 OK`; `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (nothing sent per ladder).
+- Tiers: Tier-1 engine/runtime intact; Tier-2 docs/tests current; Tier-3 responsive/white-label hooks stay unscheduled proposals. Reported: e2e stays with Linux CI. No code change; no commit/push per ladder (shell blocked, checks never ran).
+
+## Loop Entry — 2026-12-22 (/loop Section 4-5 close-out, shell-verified, v1.0.86 green)
+- Verified (escalated shell): `git fetch origin` clean, `main` in sync; `bdwgc` pinned clean, `grammars-v4` drift excluded; `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 7.986s`).
+- Live smoke `:18110` green: `v1.0.86`, 24/24 headers, index `8930` chars, valid PingApp round-trip, empty + syntax rejections with `line:col`; stopped, TEMP cleaned, no orphans. Edge matrix: `GET /api/transpile` 405, bad JSON 400, unknown path SPA fallback (`8930` chars, by design).
+- Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2. No code change; pushing docs-only.

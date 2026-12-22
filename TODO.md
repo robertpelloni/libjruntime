@@ -224,3 +224,13 @@
 ## Findings — 2026-12-22 (/loop Section 4 attempt, shell-restored partial, live-server denied headless)
 - Verified (escalated shell): `git fetch origin` clean, `main` in sync; `bdwgc` pinned clean, `grammars-v4` drift untouched (excluded); `go build ./...` clean, `go vet` pre-existing generated-parser warnings only, `go test -race -count=1` green (`ok 5.882s`); prior doc entries pushed as `308aa82`.
 - Live-server leg denied headless (no server started, TEMP cleaned, no orphans): `Start-Process :18103` and `Start-Job :18104` probes both refused approval with no approver available. CDP `:9222/json/list` `200 OK` re-verified earlier (Muse + Studio tabs untouched); `:18081/api/status` approval-gated, not retried. Muse.ai sweep + debate unsent per ladder (needs Robert + unanimous 2-provider gate + CDP input driver). Reported: e2e stays with Linux CI. No code change.
+
+## Findings — 2026-12-22 (/loop gap-audit close-out, file-only, v1.0.86 intact)
+- Gap audit verified (file-only, no behavior change): `VERSION` `1.0.86`; `errors.go` collector + `main.go:64-77` + `dashboard.go:299-369` guards intact; 36 `Visit*` (`visitor.go:204-1575`); 24/24 `RuntimeHeaders` vs 24 `pragma once` headers on disk; 3/3 routes; valid Java sample; P2 `latestResult.error` fix present; no TODO markers or secrets in engine core.
+- Live (web_fetch only, no tabs touched): CDP `:9222/json/list` `200 OK`; `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (nothing sent per ladder).
+- No new P0/P1/P2 filed; Tier-3 responsive/white-label hooks stay unscheduled proposals. Reported: e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Findings — 2026-12-22 (/loop Section 4-5 close-out, shell-verified, v1.0.86 green)
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 7.986s`).
+- Live smoke `:18110` green (`v1.0.86`, 24/24 headers, valid/empty/malformed paths); edge matrix (`GET /api/transpile` 405, bad JSON 400, unknown-path SPA fallback) green; stopped, TEMP cleaned, no orphans.
+- Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2. No code change; pushing docs-only.
