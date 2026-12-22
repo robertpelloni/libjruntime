@@ -266,3 +266,9 @@
 - `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 11.692s`); e2e stays with Linux CI.
 - Smoke `:18151` + route matrix `:18152` green (`v1.0.86`, 24/24 headers, valid/empty/malformed, 405/400/SPA-fallback); stopped, TEMP cleaned, no orphans.
 - CDP `:9222` `200 OK` read-only, tabs untouched; Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2.
+
+## Loop Entry — 2026-12-22 (/loop shell-restored full QA, v1.0.86 green)
+- `git fetch origin` clean, `main` in sync; `bdwgc` pinned clean; `grammars-v4` docs-drift untouched, NOT committed; fleet logs left in place; jules branch zero ahead — nothing stranded.
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 7.949s`); e2e stays with Linux CI (`libgc.so` absent on Windows).
+- Smoke `:18160` green: `v1.0.86`, 24/24 `runtime_headers`, index `8932` chars, PingApp `HLEN:599 CLEN:70`, empty + `line 1:33` syntax rejections, `GET /api/transpile` 405, bad JSON 400, unknown-path 200 SPA fallback; stopped, TEMP cleaned, no orphans.
+- CDP `:9222` refused (Edge remote-debug not running; user tabs untouched by rule); browser-console layer unknown, HTTP-level verified. Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2.

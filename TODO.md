@@ -282,3 +282,9 @@
 - Smoke `:18151` green: `v1.0.86`, 24/24 headers, index `8930` chars, valid PingApp round-trip `True` with `PingApp` class, malformed rejected with `line:col` (first `:18150` `TRANSPILE:False` was my wrong `java_source` key probe artifact, correct key is `source`). Stopped, TEMP cleaned, no orphans.
 - Route matrix `:18152` green: `GET /` 200, `/api/status` 200, `GET /api/transpile` 405, bad JSON 400, unknown-path 200 SPA fallback by design. TEMP cleaned, no orphans.
 - CDP `:9222/json/list` `200 OK` read-only (Muse `C77D49B4` + Studio `330C83F5` present, untouched; no tab close/input). Muse.ai sweep + debate NOT sent per ladder (outward send, no 2-model gate). No P0/P1/P2. e2e stays with Linux CI.
+
+## Findings — 2026-12-22 (/loop shell-restored full QA, v1.0.86 green)
+- `git fetch origin` clean, `main` in sync; `bdwgc` pinned clean; `grammars-v4` docs-drift untouched, NOT committed; jules branch zero ahead — nothing stranded.
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 7.949s`); e2e stays with Linux CI.
+- Smoke `:18160` green: `v1.0.86`, 24/24 headers, index `8932` chars, PingApp round-trip, empty + `line 1:33` rejections, 405/400/SPA-fallback matrix; stopped, TEMP cleaned, no orphans.
+- CDP `:9222` refused (no remote-debug; tabs untouched); browser-console unknown, HTTP verified. Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2.
