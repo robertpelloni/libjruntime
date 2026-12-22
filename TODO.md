@@ -178,3 +178,7 @@
 - `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1 ./...` green (`ok`).
 - Live smoke `:18081`: `v1.0.86`, 24/24 `runtime_headers`, `GET /` 200, valid PingApp round-trip, empty + syntax rejections with diagnostics; stopped, TEMP cleaned, no orphans.
 - Static: 24 headers disk, 36 `Visit*`, 3/3 routes, valid Java sample, markers/secrets clean. CDP `:9222` denied headless (unknown, untouched); Muse.ai sweep + debate unknown (nothing sent). No P0/P1/P2. Docs-only commit.
+
+## Findings — 2026-12-22 (/loop 29m, in-browser crawl, v1.0.86 green)
+- Isolated `:18082` crawled in agent-browser Chromium (user tabs untouched): both output tabs round-trip, badge `v1.0.86`, empty + syntax errors truthful in-page, screenshot verified.
+- CDP `:9222` listener crawl blocked (denied headless); Muse.ai sweep + debate blocked (external nav denied; outward-send gate). One P2 cosmetic note (tab switch wipes error line); no code change. Docs-only commit.

@@ -177,3 +177,7 @@
 - `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green.
 - Live smoke `:18081`: `v1.0.86`, 24/24 headers, `GET /` 200, valid/empty/syntax transpile paths verified; stopped, TEMP cleaned, no orphans.
 - Static: 24 headers disk, 36 `Visit*`, 3/3 routes, valid Java sample, markers/secrets clean. CDP `:9222` denied headless (unknown); Muse.ai sweep + debate unknown. No code change; no P0/P1/P2. Docs-only commit.
+
+## Loop Entry — 2026-12-22 (/loop 29m, in-browser crawl, v1.0.86 green)
+- agent-browser crawl of isolated `:18082` (own profile): default sample round-trips both tabs, badge `v1.0.86`, status states wired; empty + malformed inputs rejected truthfully in-page; screenshot verified single surface, no dead controls.
+- CDP `:9222` listener crawl blocked (loopback denied headless); Muse.ai sweep + multi-model debate blocked (external nav denied; outward send needs 2-model gate + user ask). One P2 cosmetic note (tab switch wipes error line). No code change. Docs-only commit.
