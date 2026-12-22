@@ -234,3 +234,10 @@
 - `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 7.986s`).
 - Live smoke `:18110` green (`v1.0.86`, 24/24 headers, valid/empty/malformed paths); edge matrix (`GET /api/transpile` 405, bad JSON 400, unknown-path SPA fallback) green; stopped, TEMP cleaned, no orphans.
 - Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2. No code change; pushing docs-only.
+
+## Findings — 2026-12-22 (/loop 29m shell-verified full QA, v1.0.86 green)
+- `git fetch origin` clean, `main` in sync with `origin/main`; `grammars-v4` dirty pointer left untouched per safety; 40+ untracked `fleet-cycle-*` logs left in place.
+- `go build ./...` clean (compiler-engine); `go vet` pre-existing generated-parser unreachable-code warnings only; `go test -race -count=1 ./...` green (`ok 22.551s`).
+- Live smoke `:18120/:18124` green: `v1.0.86`, 24/24 headers, `GET /` 200 brand true, valid PingApp round-trip (`HLEN:611 CLEN:112`), empty + syntax rejections with `line:col` diagnostics; stopped, TEMP cleaned, no orphans.
+- Isolated agent-browser crawl `:18126/:18127` green (user tabs untouched): single surface, `Transpile Code` + Header/Implementation tabs + tooltips wired, ExampleApp in-browser round-trip emits `ExampleApp::main` with `JAVA_NULL_CHECK`; screenshot captured; session closed.
+- CDP `:9222/json/list` `200 OK` read-only (Muse tab present, untouched; no tab close/input). Muse.ai sweep + debate NOT sent per ladder (needs Robert + unanimous 2-provider gate). No P0/P1/P2. Docs-only change.
