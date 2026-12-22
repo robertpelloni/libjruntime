@@ -299,6 +299,21 @@
 - `go build ./...` clean (module root `compiler-engine`); `go vet` pre-existing generated-parser `unreachable code` warnings only; `go test -race -count=1` green (`ok 4.758s`); native `e2e_test.sh` stays with Linux CI (`bdwgc/.libs` absent on Windows).
 - Live smoke isolated `:18095` (stopped, no orphans, TEMP cleaned): `v1.0.86`, 24/24 headers, `GET /` 8548 chars brand ok, PingApp valid round-trip, empty + syntax rejections with `line:col`.
 - Isolated agent-browser crawl `:18096` (own Chromium, user Edge tabs untouched): ExampleApp `.cpp` round-trip, PingApp header tab (`class PingApp`, `virtual int32_t ping()`), badge `v1.0.86`, empty + malformed rejections truthful in-page with status states; 2 screenshots; session closed.
+
+## Loop Entry — 2026-12-22 (/loop 29m, file-only + CDP GET, v1.0.86 intact)
+- Verified file-only: `VERSION` `1.0.86`; `errors.go` collector + `main.go:64-77` / `dashboard.go:304-355` guards intact; `getProjectVersion()` local-first, no double-`v`; 24/24 `RuntimeHeaders` vs 24 on-disk headers; 35 `Visit*`; 3/3 routes; valid Java sample; single surface, no hidden Advanced mode; no secrets or TODO markers in engine core.
+- Live: CDP `:9222/json/list` `200 OK` (PianoGame `:18080`, Autositcom `:8503` seen; full list truncated, Muse tab not confirmed this pass; no tabs touched); `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + multi-model debate unknown (no input driver; outward send per ladder, nothing sent).
+- Blockers: shell `windows_elevated setup_required` (not retried per tool directive, no git/build/test/smoke/commit); e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Loop Entry — 2026-12-22 (/loop exhaustive file-only QA, v1.0.86 intact)
+- Verified file-only: `VERSION` `1.0.86`; `errors.go` collector + `dashboard.go:292-355` + `main.go:64-77` guards; 24/24 `RuntimeHeaders` vs 24 `pragma once` headers on disk; 36 `Visit*` (`visitor.go:204-1575`); 3/3 routes (`dashboard.go:413,423,424`); valid Java sample; single surface with `Transpile Code` -> `/api/transpile`, Header/Implementation tabs, 2 tooltips, `version-badge` via `/api/status`, `status-bar` states; no disabled/dead controls; no sitemap/robots/manifest; no secrets or TODO markers in engine core.
+- Live (web_fetch only, no tabs touched): CDP `:9222/json/list` `200 OK` (Muse `C77D49B4…` + Transpilation Studio `330C83F5…` present); `:18081/` + `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (no input driver; outward send per ladder, nothing sent).
+- Blockers: shell unavailable (no git/build/test/smoke/commit retry); e2e stays with Linux CI. No code change; no commit/push per ladder (checks never passed).
+
+## Loop Entry — 2026-12-22 (/loop P2 tab-error fix, file-only, v1.0.86 guards intact)
+- Fixed carried P2 in `compiler-engine/dashboard.go` JS only (Go guards untouched): `latestResult` carries `error`, success clears it, transpile/network failures store it, `renderTab()` re-renders the stored error across tab switches. Single surface unchanged; routes/headers/version logic unchanged.
+- Static re-verified: 3/3 routes (`dashboard.go:420,430,431`); 24/24 `RuntimeHeaders` (`dashboard.go:399-404` vs 24 on-disk headers); v1.0.86 guards intact; no secrets or TODO markers in engine core.
+- Blockers: shell unavailable (git/build/test/smoke/commit queued, not retried); e2e stays with Linux CI. No commit/push per ladder (checks never passed).
 - Route matrix live: `GET /` 200, `/api/status` 200, valid/empty/malformed (HTTP + in-page), bad JSON 400, `GET /api/transpile` 405, unknown path 200 SPA fallback by design. Browser-console layer uninstrumented (no console command surfaced); server logs clean, no panic.
 - Muse.ai sweep + multi-model debate unknown (no CDP input driver; outward send per ladder — nothing sent). No P0/P1/P2; P2 cosmetic (tab switch overwrites in-page error line) carried, fix deferred for lack of JS test harness.
 - Committing docs-only (3 files, `grammars-v4` excluded).

@@ -189,3 +189,18 @@
 |- Isolated agent-browser crawl `:18096` (own profile, user Edge tabs untouched): ExampleApp `.cpp` round-trip, PingApp header tab (`class PingApp`, `virtual int32_t ping()`), badge `v1.0.86`, empty + malformed rejections truthful in-page; screenshots captured; session closed.
 |- Coverage live: `GET /` 200, `/api/status` 200, `POST` valid/empty/malformed verified (HTTP + in-page), invalid JSON 400, `GET /api/transpile` 405, unknown path 200 SPA fallback (by design). Browser-console layer has no instrumentation in this session; server logs clean, no panic.
 |- Muse.ai sweep + multi-model debate unknown (no CDP input driver; outward send per ladder — nothing sent). No P0/P1/P2. P2 cosmetic (tab switch overwrites in-page error line) carried, fix deferred for lack of JS test harness. Docs-only commit.
+
+## Loop Entry — 2026-12-22 (/loop 29m, file-only + CDP GET, v1.0.86 intact)
+- Static verified: `VERSION` `1.0.86`; collector guards + local-first version read intact; 24/24 `RuntimeHeaders` vs 24 on-disk headers; 35 `Visit*`; 3/3 routes (`/`, `/api/transpile`, `/api/status`); valid Java sample; single surface, action-led labels, tooltips + status-bar wired; no dead controls; no secrets or TODO markers in engine core.
+- Live: CDP `:9222/json/list` `200 OK`; `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + multi-model debate unknown (no input driver; outward send per ladder).
+- Shell `windows_elevated setup_required` (not retried); e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Loop Entry — 2026-12-22 (/loop exhaustive file-only QA, v1.0.86 intact)
+- Static verified: `VERSION` `1.0.86`; guards intact (`errors.go`, `dashboard.go:292-355`, `main.go:64-77`); 24/24 `RuntimeHeaders` vs 24 `pragma once` headers; 36 `Visit*`; 3/3 routes; valid Java sample; single surface, no hidden Advanced mode, no sitemap/robots/manifest; no secrets or TODO markers in engine core.
+- Live (web_fetch only, no tabs touched): CDP `:9222` `200 OK` (Muse + Transpilation Studio tabs present); `:18081/` + `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (no input driver; outward send per ladder).
+- Shell unavailable; e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Loop Entry — 2026-12-22 (/loop P2 tab-error fix, file-only, v1.0.86 guards intact)
+- Fixed carried P2 in `dashboard.go` JS only: stored error in `latestResult`, `renderTab()` preserves it across tab switches, success clears it. Single surface unchanged.
+- Static re-verified: 3/3 routes; 24/24 headers; v1.0.86 Go guards intact; no secrets or TODO markers in engine core.
+- Shell-dependent git/build/test/smoke/commit queued, not retried; e2e stays with Linux CI. No commit/push per ladder.

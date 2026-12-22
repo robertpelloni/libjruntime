@@ -234,7 +234,7 @@ public class ExampleApp {
     </footer>
 
     <script>
-        let latestResult = { header: "", cpp: "" };
+        let latestResult = { header: "", cpp: "", error: null };
         let activeTab = 'cpp';
 
         async function transpileCode() {
@@ -253,14 +253,17 @@ public class ExampleApp {
                 if (data.success) {
                     latestResult.header = data.header;
                     latestResult.cpp = data.cpp;
+                    latestResult.error = null;
                     renderTab();
                     statusEl.innerText = "Transpilation succeeded";
                 } else {
+                    latestResult.error = data.error;
                     outputEl.value = "Error: " + data.error;
                     statusEl.innerText = "Transpilation error";
                 }
             } catch (err) {
-                outputEl.value = "Network error: " + err;
+                latestResult.error = "Network error: " + err;
+                outputEl.value = latestResult.error;
                 statusEl.innerText = "Connection failed";
             }
         }
@@ -274,6 +277,10 @@ public class ExampleApp {
 
         function renderTab() {
             const outputEl = document.getElementById("output");
+            if (latestResult.error) {
+                outputEl.value = latestResult.error.startsWith("Network error:") ? latestResult.error : "Error: " + latestResult.error;
+                return;
+            }
             outputEl.value = activeTab === 'cpp' ? latestResult.cpp : latestResult.header;
         }
 
