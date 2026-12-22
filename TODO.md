@@ -241,3 +241,25 @@
 - Live smoke `:18120/:18124` green: `v1.0.86`, 24/24 headers, `GET /` 200 brand true, valid PingApp round-trip (`HLEN:611 CLEN:112`), empty + syntax rejections with `line:col` diagnostics; stopped, TEMP cleaned, no orphans.
 - Isolated agent-browser crawl `:18126/:18127` green (user tabs untouched): single surface, `Transpile Code` + Header/Implementation tabs + tooltips wired, ExampleApp in-browser round-trip emits `ExampleApp::main` with `JAVA_NULL_CHECK`; screenshot captured; session closed.
 - CDP `:9222/json/list` `200 OK` read-only (Muse tab present, untouched; no tab close/input). Muse.ai sweep + debate NOT sent per ladder (needs Robert + unanimous 2-provider gate). No P0/P1/P2. Docs-only change.
+
+## Findings — 2026-12-22 (/loop file-only close-out, v1.0.86 intact, shell-blocked terminal)
+- Static verified (direct reads, no behavior change): `VERSION` `1.0.86`; `errors.go` collector + `main.go:64-77` + `dashboard.go:299-369` guards intact; local-first version, no double-`v`; 24/24 `RuntimeHeaders` (`dashboard.go:399-404`); 3/3 routes (`/`, `/api/transpile`, `/api/status`); valid Java sample; P2 `latestResult.error` fix present.
+- Route manifest: `GET /` (dashboard SPA), `POST /api/transpile` (snippet transpile), `GET /api/status` (version + headers). No sitemap/robots (dev-tool SPA, not a defect).
+- P-triage: no new P0/P1/P2; Tier-3 responsive/white-label hooks stay unscheduled proposals.
+- Live (web_fetch only, no tabs touched): CDP `:9222/json/list` `200 OK` (Muse `C77D49B4` present, untouched).
+- Terminal evidence (not retried): live `go build`/`go vet`/`go test -race`, dashboard smoke server, Edge in-browser crawl, and Muse.ai sweep + multi-model debate all blocked by `muse.powershell` `sandbox enforcement unavailable: windows_elevated setup_required`; e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Findings — 2026-12-22 (/loop close-out, file-only + CDP GET, v1.0.86 intact, shell-blocked)
+- Verified: `VERSION` `1.0.86`; collector guards + local-first version intact; 24/24 headers; 3/3 routes; 36 `Visit*`; valid Java sample; P2 error-across-tab fix present (`renderTab` re-renders stored error); no secrets or TODO markers in engine core.
+- Live: CDP `:9222` `200 OK` (Muse `C77D49B4` + Studio `:18081` tabs present, untouched); `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (nothing sent per ladder).
+- Blocked: git/build/test/smoke/crawl/commit on `windows_elevated setup_required`; e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Findings — 2026-12-22 (/loop 29m, file-only + CDP GET, v1.0.86 intact, shell-blocked)
+- Verified: `VERSION` `1.0.86`; collector guards + local-first version intact; 24/24 headers; 3/3 routes; valid Java sample; P2 fix present; no secrets or TODO markers in engine core.
+- Live: CDP `:9222` `200 OK` (Muse tab present, untouched); `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (nothing sent per ladder).
+- Blocked: git/build/test/smoke/crawl/commit on `windows_elevated setup_required` (not retried); e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Findings — 2026-12-22 (/loop shell-verified, v1.0.86 green)
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 25.515s`).
+- Smoke `:18131/:18132` green: `v1.0.86`, 24/24 headers, index + SPA fallback `8930` chars, valid/empty/malformed with `line:col`, 405/400 matrix; client `Invoke-WebRequest` NullRef on `GET /` only (server clean via `Invoke-RestMethod`); stopped, TEMP cleaned, no orphans.
+- CDP `:9222` `200 OK` read-only, tabs untouched; Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2. Docs-only commit.

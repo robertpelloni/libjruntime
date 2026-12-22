@@ -231,3 +231,20 @@
 - Verified (escalated shell): `git fetch origin` clean, `main` in sync; `bdwgc` pinned clean, `grammars-v4` drift excluded; `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 7.986s`).
 - Live smoke `:18110` green: `v1.0.86`, 24/24 headers, index `8930` chars, valid PingApp round-trip, empty + syntax rejections with `line:col`; stopped, TEMP cleaned, no orphans. Edge matrix: `GET /api/transpile` 405, bad JSON 400, unknown path SPA fallback (`8930` chars, by design).
 - Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2. No code change; pushing docs-only.
+
+## Loop Entry — 2026-12-22 (/loop file-only close-out, v1.0.86 intact, shell-blocked terminal)
+- Static verified (direct reads, no behavior change): `VERSION` `1.0.86`; `errors.go` collector + `main.go:64-77` + `dashboard.go:299-369` guards intact; local-first version, no double-`v`; 24/24 `RuntimeHeaders`; 3/3 routes (`/`, `/api/transpile`, `/api/status`); valid Java sample; P2 `latestResult.error` fix present.
+- Route manifest: `GET /` (dashboard SPA), `POST /api/transpile` (snippet transpile), `GET /api/status` (version + headers). No sitemap/robots (dev-tool SPA, not a defect).
+- P-triage: no new P0/P1/P2; Tier-3 responsive/white-label hooks stay unscheduled proposals.
+- Live (web_fetch only, no tabs touched): CDP `:9222/json/list` `200 OK` (Muse `C77D49B4` present, untouched).
+- Terminal evidence (not retried): live `go build`/`go vet`/`go test -race`, dashboard smoke, Edge in-browser crawl, and Muse.ai sweep + debate blocked by `muse.powershell` `sandbox enforcement unavailable: windows_elevated setup_required`; e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Loop Entry — 2026-12-22 (/loop 29m, file-only + CDP GET, v1.0.86 intact, shell-blocked)
+- Verified: `VERSION` `1.0.86`; collector guards + local-first version intact; 24/24 headers on disk vs `handleStatus`; 3/3 routes; valid Java sample; P2 error-across-tab fix present; no secrets or TODO markers in engine core.
+- Live: CDP `:9222` `200 OK` (Muse `C77D49B4` present, untouched; no tab close/input); `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (nothing sent per ladder).
+- Blocked: git/build/test/smoke/crawl/commit on `windows_elevated setup_required` (not retried per tool directive); e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Loop Entry — 2026-12-22 (/loop shell-verified full QA, v1.0.86 green)
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 25.515s`); e2e stays with Linux CI.
+- Smoke `:18131/:18132` green: `v1.0.86`, 24/24 headers, index + SPA fallback `8930` chars, valid/empty/malformed, 405/400 matrix; stopped, TEMP cleaned, no orphans.
+- CDP `:9222` `200 OK` read-only, tabs untouched; Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2. Docs-only commit.

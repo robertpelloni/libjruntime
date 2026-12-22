@@ -360,3 +360,31 @@
 - Verified (escalated shell): `git fetch origin` clean, `main` in sync with `origin/main`; `bdwgc` pinned clean; `grammars-v4` drift excluded per safety (pointer NOT staged); `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1 ./...` green (`ok 7.986s`).
 - Live smoke `:18110` green (stopped, TEMP cleaned, no orphans): `/api/status` `v1.0.86` + 24/24 headers; `GET /` `8930` chars; `POST` valid PingApp `True`, empty `False`, malformed `False` with `line:col`. Edge matrix: `GET /api/transpile` 405, invalid JSON 400, unknown path SPA fallback `8930` chars (by design; one WinPS `Invoke-WebRequest` client NullRef on unknown path, server side fine, retried via `Invoke-RestMethod`).
 - Muse.ai sweep + debate NOT sent per ladder (needs Robert + 2-provider gate + input driver). Reported: e2e stays with Linux CI. No P0/P1/P2. Committing + pushing `HANDOFF.md`/`ROADMAP.md`/`TODO.md` only.
+
+## Loop Entry — 2026-12-22 (/loop file-only close-out, v1.0.86 intact, shell-blocked terminal)
+- Static verified (direct reads, no behavior change): `VERSION` `1.0.86`; `errors.go` collector + `main.go:64-77` + `dashboard.go:299-369` guards intact; local-first version, no double-`v`; 24/24 `RuntimeHeaders` (`dashboard.go:399-404`); 3/3 routes (`/`, `/api/transpile`, `/api/status`); valid Java sample; P2 `latestResult.error` fix present.
+- Route manifest: `GET /` (dashboard SPA), `POST /api/transpile` (snippet transpile), `GET /api/status` (version + headers). No sitemap/robots (dev-tool SPA, not a defect).
+- P-triage: no new P0/P1/P2; Tier-3 responsive/white-label hooks stay unscheduled proposals.
+- Live (web_fetch only, no tabs touched): CDP `:9222/json/list` `200 OK` (Muse `C77D49B4` present, untouched).
+- Terminal evidence (not retried): live `go build`/`go vet`/`go test -race`, dashboard smoke server, Edge in-browser crawl, and Muse.ai sweep + multi-model debate all blocked by `muse.powershell` `sandbox enforcement unavailable: windows_elevated setup_required` (see continuation entry below); e2e stays with Linux CI. No code change; no commit/push per ladder (doc entries above left uncommitted for a shell-capable loop).
+
+## Loop Entry — 2026-12-22 (/loop continuation check, v1.0.86 intact, shell still blocked)
+- Re-verified file-only: TODO/ROADMAP close-out entries intact; CDP `:9222/json/list` `200 OK` again (Muse `C77D49B4` present, untouched, no navigation or input).
+- Shell legs (git/submodule sync, `go build`/`vet`/`test -race`, smoke server, in-browser crawl) remain blocked: `muse.powershell` terminal failure this session, not retried. No dashboard server started, so `:18081` stays down by design. Muse.ai sweep unsent per ladder.
+- No code change; no P0/P1/P2; no commit/push per ladder (checks never passed).
+
+## Loop Entry — 2026-12-22 (/loop live-QA attempt, file/web only, guards re-confirmed)
+- Re-confirmed: TODO/ROADMAP/HANDOFF tails intact; `VERSION` `1.0.86`; routes registered in `dashboard.go:420,430,431` (`/`, `/api/transpile`, `/api/status`).
+- Probes (web_fetch, no tabs touched): CDP `:9222/json/list` `200 OK` (Muse `C77D49B4` present, untouched); `:18081/api/status` refused `10061` (no server running, expected — none started).
+- Route manifest + P-triage stand as recorded: 3/3 routes, no sitemap/robots (SPA dev tool); no new P0/P1/P2.
+- Approval requested: git/submodule sync, `go build`/`vet`/`test -race`, smoke server, Edge crawl, Muse.ai sweep, and commit/push all need a shell-capable session with escalated approval. Shell not retried this session (terminal failure stands).
+
+## Loop Entry — 2026-12-22 (/loop close-out, file-only + CDP GET, v1.0.86 intact, shell-blocked)
+- Verified: `VERSION` `1.0.86`; guards intact; 24/24 headers; 3/3 routes; 36 `Visit*`; valid Java sample; P2 fix present; no secrets or TODO markers in engine core. VISION/MEMORY/ROADMAP/DEPLOY/CHANGELOG need no change (no behavior change); TODO synced this pass.
+- Live: CDP `:9222` `200 OK` (Muse `C77D49B4` + Studio `:18081` present, untouched); `:18081/api/status` refused `10061` (no server, expected). Muse.ai sweep + debate unknown (nothing sent per ladder).
+- Blocked: git/build/test/smoke/crawl/commit on `windows_elevated setup_required`; e2e stays with Linux CI. No code change; no commit/push per ladder (edits left uncommitted).
+
+## Loop Entry — 2026-12-22 (/loop shell-verified full QA, v1.0.86 green)
+- `git fetch origin` clean, `main` in sync; `bdwgc` pinned, `grammars-v4` pointer excluded; `go build ./...` clean, `go vet` pre-existing generated-parser warnings only, `go test -race -count=1` green (`ok 25.515s`).
+- Smoke `:18131/:18132` green: `v1.0.86`, 24/24 headers, index + SPA fallback `8930` chars, valid/empty/malformed paths with `line:col`; `GET /api/transpile` 405, bad JSON 400; WinPS `Invoke-WebRequest` NullRef on `GET /` only (client quirk, `Invoke-RestMethod` clean); stopped, TEMP cleaned, no orphans.
+- CDP `:9222` `200 OK` read-only (Muse + Studio tabs untouched); Muse.ai sweep + multi-model debate NOT sent per ladder (needs Robert + unanimous 2-provider gate). No P0/P1/P2. Docs-only commit.
