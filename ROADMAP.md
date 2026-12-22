@@ -260,3 +260,9 @@
 ## Loop Entry — 2026-12-22 (/loop traced Section-4 crawl, v1.0.86 green)
 - Traced `audit3` on `:18142` (user Edge untouched): trace armed pre-open; round-trips + empty/malformed truthful in-page, P2 holds, scroll + screenshot + trace JSON; closed clean, no orphans.
 - Verbatim: console/errors empty, network all 200; user-Edge listeners NOT attached (isolated trace is the record). Muse.ai sweep + debate NOT sent (ladder-blocked; escalated to Robert). Steering not triggered. No P0/P1/P2.
+
+## Loop Entry — 2026-12-22 (/loop shell-restored full QA, v1.0.86 green)
+- `git fetch origin` clean, `main` in sync; `bdwgc` pinned clean; `grammars-v4` drift untouched, NOT committed; fleet logs left in place.
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 11.692s`); e2e stays with Linux CI.
+- Smoke `:18151` + route matrix `:18152` green (`v1.0.86`, 24/24 headers, valid/empty/malformed, 405/400/SPA-fallback); stopped, TEMP cleaned, no orphans.
+- CDP `:9222` `200 OK` read-only, tabs untouched; Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2.

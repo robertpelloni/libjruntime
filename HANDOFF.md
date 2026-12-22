@@ -400,3 +400,9 @@
 ## Loop Entry — 2026-12-22 (/loop traced Section-4 crawl, v1.0.86 green)
 - Traced agent-browser session `audit3` on `:18142` (own Chromium, user Edge untouched): `trace start` armed before open; `.cpp` (`#include "ExampleApp.h"`) + header (`#pragma once`) round-trips, empty (`Error: empty Java source`) + malformed (`line 1:28 mismatched input`) truthful in-page with P2 persistence; full scroll + screenshot + `trace-*.json` captured; session closed, server stopped, TEMP cleaned, no orphans.
 - Verbatim: console empty, errors empty, network `GET / 200`, `GET /api/status 200`, `GET /favicon.ico 200`, `POST /api/transpile 200` x3 — no 4xx/5xx. User-Edge `:9222` persistent Runtime/Log/Network/Page listeners NOT attached (no WS/input driver in this session; isolated trace is the persistent record instead). Muse.ai internal-browser sweep + multi-model debate NOT sent — ladder-blocked outward send (needs Robert + unanimous 2-provider gate); escalated to Robert below. Steering not triggered (no major calls). No P0/P1/P2.
+
+## Loop Entry — 2026-12-22 (/loop shell-restored full QA, v1.0.86 green)
+- `git fetch origin` clean, `main` in sync; `bdwgc` pinned clean; `grammars-v4` drift untouched, NOT committed; fleet logs left in place.
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 11.692s`); e2e stays with Linux CI.
+- Smoke `:18151` + route matrix `:18152` green (`v1.0.86`, 24/24 headers, index `8930/8932` chars, valid PingApp `True`, empty/malformed `line:col`, 405/400/SPA-fallback); stopped, TEMP cleaned, no orphans. First `:18150` `False` was wrong-key probe artifact (`java_source` vs `source`).
+- CDP `:9222` `200 OK` read-only, tabs untouched; Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2. Committing + pushing docs-only (3 files).

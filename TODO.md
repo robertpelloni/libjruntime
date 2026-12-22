@@ -275,3 +275,10 @@
 ## Findings — 2026-12-22 (/loop traced Section-4 crawl, v1.0.86 green)
 - Traced `audit3` on `:18142` (user Edge untouched): `trace start` before open; round-trips + empty/malformed truthful in-page with P2 persistence; scroll + screenshot + trace JSON; closed clean, no orphans.
 - Verbatim: console/errors empty, network all 200 x6; user-Edge listeners NOT attached (no WS driver; isolated trace is the record). Muse.ai sweep + debate NOT sent (ladder-blocked; escalated to Robert). Steering not triggered. No P0/P1/P2.
+
+## Findings — 2026-12-22 (/loop shell-restored full QA, v1.0.86 green)
+- `git fetch origin` clean, `main` in sync; `bdwgc` pinned clean; `grammars-v4` dirty pointer left untouched, NOT committed; fleet-cycle logs left in place.
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 11.692s`).
+- Smoke `:18151` green: `v1.0.86`, 24/24 headers, index `8930` chars, valid PingApp round-trip `True` with `PingApp` class, malformed rejected with `line:col` (first `:18150` `TRANSPILE:False` was my wrong `java_source` key probe artifact, correct key is `source`). Stopped, TEMP cleaned, no orphans.
+- Route matrix `:18152` green: `GET /` 200, `/api/status` 200, `GET /api/transpile` 405, bad JSON 400, unknown-path 200 SPA fallback by design. TEMP cleaned, no orphans.
+- CDP `:9222/json/list` `200 OK` read-only (Muse `C77D49B4` + Studio `330C83F5` present, untouched; no tab close/input). Muse.ai sweep + debate NOT sent per ladder (outward send, no 2-model gate). No P0/P1/P2. e2e stays with Linux CI.
