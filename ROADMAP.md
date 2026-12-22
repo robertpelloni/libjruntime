@@ -204,3 +204,6 @@
 - Fixed carried P2 in `dashboard.go` JS only: stored error in `latestResult`, `renderTab()` preserves it across tab switches, success clears it. Single surface unchanged.
 - Static re-verified: 3/3 routes; 24/24 headers; v1.0.86 Go guards intact; no secrets or TODO markers in engine core.
 - Shell-dependent git/build/test/smoke/commit queued, not retried; e2e stays with Linux CI. No commit/push per ladder.
+
+## Loop Entry — 2026-12-22 (/loop shell-restored full QA green, v1.0.86 intact)
+- Build/test/smoke/crawl green (see HANDOFF): `go test -race` `ok 40.368s`; `:18101` smoke + `:18102` isolated crawl verified; e2e with Linux CI; Muse.ai sweep unsent per ladder. No P0/P1/P2; no code change.

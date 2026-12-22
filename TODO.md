@@ -204,3 +204,9 @@
 - Fixed carried P2 in `compiler-engine/dashboard.go` JS only (Go guards untouched): `latestResult` now carries `error`, success clears it, transpile/network failures store it, and `renderTab()` re-renders the stored error instead of overwriting it with a stale tab. Single surface unchanged; no new routes, headers, or version logic.
 - Static re-verified: 3/3 routes (`dashboard.go:420,430,431`); 24/24 `RuntimeHeaders` (`dashboard.go:399-404` vs 24 `pragma once` headers on disk); v1.0.86 Go guards intact (`empty Java source`, empty-output guard, collector attach, canonical `VERSION`); no secrets or TODO markers in engine core.
 - Shell-dependent git/build/test/smoke/commit queued, not retried (shell blocked); e2e stays with Linux CI. No commit/push per ladder (checks never passed).
+
+## Findings — 2026-12-22 (/loop shell-restored full QA green, v1.0.86 intact)
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1 ./...` green (`ok 40.368s`); e2e stays with Linux CI (`bdwgc/.libs/libgc.so` absent on Windows).
+- Live smoke `:18101` green: `v1.0.86`, 24/24 headers, `GET /` 200, valid PingApp round-trip, empty/whitespace/missing-field + malformed rejections, bad JSON 400, `GET /api/transpile` 405, unknown-path SPA fallback; stopped, TEMP cleaned, no orphans.
+- Isolated agent-browser crawl `:18102` green (user tabs untouched, session closed): ExampleApp `.cpp` + header round-trips, badge `v1.0.86`, empty + malformed truthful in-page, P2 error-across-tab-switch verified, screenshot captured.
+- CDP `:9222` `200 OK` read-only, Muse + Studio tabs untouched; Muse.ai sweep + debate NOT sent (outward send per ladder). No P0/P1/P2.

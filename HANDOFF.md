@@ -327,3 +327,11 @@
 - Route matrix live: `GET /` 200, `/api/status` 200, valid/empty/malformed (HTTP + in-page), bad JSON 400, `GET /api/transpile` 405, unknown path 200 SPA fallback by design. Browser-console layer uninstrumented (no console command surfaced); server logs clean, no panic.
 - Muse.ai sweep + multi-model debate unknown (no CDP input driver; outward send per ladder — nothing sent). No P0/P1/P2; P2 cosmetic (tab switch overwrites in-page error line) carried, fix deferred for lack of JS test harness.
 - Committing docs-only (3 files, `grammars-v4` excluded).
+
+## Loop Entry — 2026-12-22 (/loop shell-restored full QA green, v1.0.86 intact)
+- Shell restored via escalated approval. `git fetch origin`: `main` in sync with `origin/main`; `bdwgc` pinned clean; `grammars-v4` pointer `5a9a89f` vs worktree `559dfe0-dirty` left untouched per safety (NOT committed); 40+ untracked `fleet-cycle-*.md` logs left in place.
+- `go build ./...` clean; `go vet` pre-existing generated-parser `unreachable code` warnings only; `go test -race -count=1 ./...` green (`ok 40.368s`).
+- e2e stays with Linux CI: `bdwgc/.libs/libgc.so` absent on Windows (verified), gcc present; not a code failure.
+- Live smoke `:18101` (stopped, TEMP cleaned, no orphans): `v1.0.86`, 24/24 headers, `GET /` 200 brand/button/badge, valid PingApp round-trip (`class PingApp`), empty/whitespace/missing-field `empty Java source`, malformed `line:col`, bad JSON 400, `GET /api/transpile` 405, unknown path 200 SPA fallback.
+- Isolated agent-browser crawl `:18102` (own Chromium session, user Edge tabs untouched, session closed): ExampleApp `.cpp` round-trip in-page, Header tab (`#pragma once` + includes), badge, empty + malformed rejections truthful in-page, P2 error-preserved-across-tab-switch verified, screenshot captured.
+- CDP `:9222/json/list` `200 OK` read-only; Muse thread tab + Transpilation Studio tab present, untouched. Muse.ai sweep + multi-model debate NOT sent (outward send per ladder — needs 2-provider unanimous gate). No P0/P1/P2.
