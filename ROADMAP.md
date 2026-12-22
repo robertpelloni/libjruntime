@@ -256,3 +256,7 @@
 ## Loop Entry — 2026-12-22 (/loop dedicated re-crawl, v1.0.86 green)
 - Dedicated `audit2` on `:18141` (user Edge untouched): round-trip, header/empty/malformed truthful in-page, P2 holds, scroll + screenshot; closed clean, no orphans.
 - Verbatim: console/errors empty, network all 200; CDP `200 OK` read-only, listeners NOT attached. Muse.ai sweep + debate NOT sent per ladder; steering not triggered. No P0/P1/P2.
+
+## Loop Entry — 2026-12-22 (/loop traced Section-4 crawl, v1.0.86 green)
+- Traced `audit3` on `:18142` (user Edge untouched): trace armed pre-open; round-trips + empty/malformed truthful in-page, P2 holds, scroll + screenshot + trace JSON; closed clean, no orphans.
+- Verbatim: console/errors empty, network all 200; user-Edge listeners NOT attached (isolated trace is the record). Muse.ai sweep + debate NOT sent (ladder-blocked; escalated to Robert). Steering not triggered. No P0/P1/P2.

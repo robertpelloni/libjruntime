@@ -271,3 +271,7 @@
 ## Findings — 2026-12-22 (/loop dedicated re-crawl, v1.0.86 green)
 - Dedicated `audit2` on `:18141` (user Edge untouched): round-trip after re-snapshot + direct `DIRECT:True HLEN:599 CLEN:65`; header/empty/malformed truthful in-page with P2 persistence; scroll + screenshot; closed clean, no orphans.
 - Verbatim: console empty, errors empty, network all 200 x6; CDP `200 OK` read-only; listeners NOT attached (no WS driver). Muse.ai sweep + debate NOT sent per ladder; steering not triggered. Render race (placeholder on first read) is harness timing, not a defect. No P0/P1/P2.
+
+## Findings — 2026-12-22 (/loop traced Section-4 crawl, v1.0.86 green)
+- Traced `audit3` on `:18142` (user Edge untouched): `trace start` before open; round-trips + empty/malformed truthful in-page with P2 persistence; scroll + screenshot + trace JSON; closed clean, no orphans.
+- Verbatim: console/errors empty, network all 200 x6; user-Edge listeners NOT attached (no WS driver; isolated trace is the record). Muse.ai sweep + debate NOT sent (ladder-blocked; escalated to Robert). Steering not triggered. No P0/P1/P2.
