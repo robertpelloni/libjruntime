@@ -272,3 +272,8 @@
 - `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 7.949s`); e2e stays with Linux CI (`libgc.so` absent on Windows).
 - Smoke `:18160` green: `v1.0.86`, 24/24 `runtime_headers`, index `8932` chars, PingApp `HLEN:599 CLEN:70`, empty + `line 1:33` syntax rejections, `GET /api/transpile` 405, bad JSON 400, unknown-path 200 SPA fallback; stopped, TEMP cleaned, no orphans.
 - CDP `:9222` refused (Edge remote-debug not running; user tabs untouched by rule); browser-console layer unknown, HTTP-level verified. Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2.
+
+## Loop Entry — 2026-12-22 (/loop escalated-shell full QA, v1.0.86 green)
+- `go build ./...` clean; `go vet` pre-existing generated-parser `unreachable code` warnings only; `go test -race -count=1` green (`ok 32.644s`); e2e stays with Linux CI.
+- Smoke `:18201` green: `v1.0.86`, 24/24 headers, index `8930` chars, valid PingApp `True HLEN:599`, empty `False empty Java source`, malformed `False line 1:28 mismatched input`; stopped, TEMP cleaned, no orphans.
+- Route manifest file-verified: `GET /`, `POST /api/transpile`, `GET /api/status`; CDP `:9222` `200 OK` read-only, no project tabs present, untouched; Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2.

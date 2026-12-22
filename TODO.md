@@ -288,3 +288,8 @@
 - `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 7.949s`); e2e stays with Linux CI.
 - Smoke `:18160` green: `v1.0.86`, 24/24 headers, index `8932` chars, PingApp round-trip, empty + `line 1:33` rejections, 405/400/SPA-fallback matrix; stopped, TEMP cleaned, no orphans.
 - CDP `:9222` refused (no remote-debug; tabs untouched); browser-console unknown, HTTP verified. Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2.
+
+## Findings — 2026-12-22 (/loop escalated-shell full QA, v1.0.86 green)
+- `go build ./...` clean; `go vet` pre-existing generated-parser warnings only; `go test -race -count=1` green (`ok 32.644s`); e2e stays with Linux CI.
+- Smoke `:18201` green: `v1.0.86`, 24/24 headers, index `8930` chars, valid `True HLEN:599`, empty `False`, malformed `False line 1:28`; stopped, TEMP cleaned, no orphans.
+- CDP `:9222` `200 OK` read-only, no project tabs, untouched; Muse.ai sweep + debate NOT sent per ladder. No P0/P1/P2. Docs-only commit.
