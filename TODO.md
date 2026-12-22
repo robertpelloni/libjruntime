@@ -157,3 +157,14 @@
 - Live smoke `:18081`: `v1.0.86`, 24/24 headers, `GET /` 200 brand ok, valid transpile round-trip, empty/syntax rejections with diagnostics; server stopped, no orphans, TEMP cleaned.
 - Edge crawl (isolated audit browser, user tabs untouched): Header/Implementation tabs round-trip, in-page empty + syntax rejections, `console`/`errors` empty, network all 200, no 4xx/5xx.
 - Muse.ai sweep + debate unknown (external open denied headless; nothing sent, 2-model gate not triggered). No code change; no P0/P1/P2.
+
+## Findings — 2026-12-21 (/loop shell-verified evening, v1.0.86 green)
+- `go build ./...` clean; `go vet` only pre-existing generated-parser warnings; `go test -race -count=1` green (`ok 29.757s`).
+- Live smoke `:18081`: `v1.0.86`, 24/24 headers, `GET /` 8548 chars, valid + empty paths verified; stopped, TEMP cleaned, no orphans.
+- Isolated agent-browser crawl `:18082` (user tabs untouched): cpp/header tabs round-trip, empty + malformed rejections truthful with `line:col`, network all 200.
+- Muse.ai sweep + debate unknown (no input driver; outward send per ladder). No P0/P1/P2.
+
+## Findings — 2026-12-22 (/loop continuation, parity-first UI + gap audit, file-only, shell-blocked)
+- Gap extraction (static): VISION lowerings present; ~36 `Visit*` entry points; 24/24 headers; 3/3 routes; no new P0/P1/P2 filed.
+- Parity-first UI audit (static): one surface, no hidden Advanced mode; action-led labels, tooltips + status-bar wired; no dead/disabled controls.
+- CDP `:9222/json/list` `200 OK` (cache hit); Muse tab `Chat — Bobbi` present untouched; no Transpilation Studio tab in list; `:18081` refused `10061` (no server, expected). Side-chat debate + external sweep unknown (no input driver; outward send per ladder). No commit/push per ladder.

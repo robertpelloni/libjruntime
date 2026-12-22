@@ -149,3 +149,21 @@
 - Live smoke `:18081`: `v1.0.86`, 24/24 headers, `GET /` 200, valid/empty/syntax transpile paths verified; server stopped, no orphans, TEMP cleaned.
 - Isolated Edge crawl (user tabs untouched): tabs round-trip, in-page rejections truthful, console/errors empty, network all 200.
 - Muse.ai sweep + debate unknown (external open denied headless; nothing sent). No code change; no P0/P1/P2. Docs-only commit.
+
+## Loop Entry — 2026-12-22 (/loop 29m, file-only + CDP GET, v1.0.86 intact)
+- Static verified: `VERSION` `1.0.86`; `errors.go` collector + `main.go:64-77` / `dashboard.go:304-355` guards intact; `getProjectVersion()` local-first, no double-`v`; 24/24 `RuntimeHeaders`; 3/3 routes; valid Java sample; secrets + TODO scans clean in engine core.
+- Live (web_fetch only, no tabs touched): CDP `:9222/json/list` `200 OK`; Muse tab `Chat — Bobbi` (`C77D49B4…`, `https://muse.ai/`) present, untouched; no Transpilation Studio tab in current list; `:18081/api/status` refused `10061` (no server, expected). Side-chat debate + external sweep unknown (no input driver; outward send per ladder).
+- Blocker: shell `windows_elevated setup_required` (no git/build/test/smoke/commit retry); e2e stays with Linux CI. No code change; no commit/push per ladder.
+
+## Loop Entry — 2026-12-21 (/loop shell-verified, v1.0.86 green, evening)
+- Clock: `2026-12-21T22:13:55-05:00`. `git fetch origin`: `main` in sync with `origin/main`. `bdwgc` pinned clean; `grammars-v4` index.lock stale — restore still blocked per safety rules, pointer NOT committed.
+- `go build ./...` clean (`BUILD-OK`); `go vet` only pre-existing generated-parser `unreachable code` warnings (untouched); `go test -race -count=1 ./...` green (`ok 29.757s`).
+- Live smoke `:18081`: `v1.0.86`, 24/24 headers, `GET /` 8548 chars, valid transpile `True`, empty rejection `True`; server stopped, TEMP cleaned, no orphans.
+- Isolated agent-browser crawl `:18082` (own profile, user tabs untouched): default `ExampleApp` round-trip (cpp + header tabs correct), empty -> `Error: empty Java source`, malformed -> `Error: java syntax error(s): line 1:33 …`; network all 200, no 4xx/5xx. Server stopped, session closed, TEMP cleaned.
+- Muse.ai sweep + debate unknown (no CDP input driver; outward send per ladder — nothing sent). No P0/P1/P2. Committing docs-only.
+
+## Loop Entry — 2026-12-22 (/loop continuation, parity-first UI + gap audit, v1.0.86 intact)
+- Gap extraction (static): VISION lowerings present (`lock_guard` sync, `JAVA_NULL_CHECK`, `JAVA_FINALLY`, `java_new`, `getMonitor`); ~36 `Visit*` entry points; 24/24 `RuntimeHeaders`; 3/3 routes; no new defects filed.
+- Parity-first UI audit (static, `dashboard.go:1-290`): one surface, no Advanced/hidden mode; `Transpile Code` action-led button; `switchTab` Header/Implementation tabs; tooltips on both panels; `{{.Version}}` badge via `/api/status`; status-bar states wired; no disabled controls, no dead jargon buttons.
+- Live (web_fetch only, no tabs touched): CDP `:9222/json/list` `200 OK` (cache hit); Muse tab `Chat — Bobbi` (`https://muse.ai/`) present, untouched; no Transpilation Studio tab in list; `:18081/api/status` refused `10061` (no server, expected). Side-chat debate + external sweep unknown (no input driver; outward send per ladder).
+- Blocker: shell `windows_elevated setup_required` (no git/build/test/smoke/commit retry); e2e stays with Linux CI. No code change; no commit/push per ladder.
